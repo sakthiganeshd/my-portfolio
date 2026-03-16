@@ -9,7 +9,7 @@ import node from '@astrojs/node';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sakthi.dev', // Replace with your domain
+  site: 'https://my-portfolio-production-adf8.up.railway.app',
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   integrations: [react(), mdx(), sitemap()],

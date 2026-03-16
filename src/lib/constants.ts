@@ -1,11 +1,11 @@
 export const SITE = {
-  name: "Sakthi",
-  title: "Software Engineer & Creative",
+  name: "Sakthi Ganesh D",
+  title: "Software Engineer & Creator",
   description:
-    "Software Engineer at Aptean. Videographer, Photographer, and Content Creator. Building enterprise systems by day, telling visual stories by night.",
-  url: "https://sakthi.dev",
+    "Software Engineer at Aptean, Content Creator. Building enterprise systems by day, creating visual stories by night.",
+  url: "https://my-portfolio-production-adf8.up.railway.app",
   ogImage: "/og-image.png",
-  email: "hello@sakthi.dev",
+  email: "sakthiganeshdavamani28@gmail.com",
 };
 
 export const NAV_LINKS = [
@@ -19,48 +19,25 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/sakthi", icon: "github" },
-  { label: "Twitter / X", href: "https://x.com/sakthi", icon: "twitter" },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/sakthi",
-    icon: "linkedin",
-  },
+  { label: "GitHub", href: "https://github.com/sd1_aptean", icon: "github" },
   {
     label: "YouTube",
-    href: "https://youtube.com/@sakthi",
+    href: "https://www.youtube.com/@sakthi_ganesh_d",
     icon: "youtube",
-  },
-  {
-    label: "Instagram",
-    href: "https://instagram.com/sakthi",
-    icon: "instagram",
   },
 ] as const;
 
 export const SERVICES = [
   {
-    title: "Video Production",
+    title: "Content Creation",
     description:
-      "Cinematic video editing, color grading, and motion graphics — from travel films and vlogs to brand content and commercial projects.",
+      "End-to-end content — scriptwriting, shooting, editing, and delivery. YouTube videos, reels, vlogs, and social media content tailored to your brand.",
     icon: "video",
   },
   {
-    title: "Photography",
+    title: "Photoshoot & Advertisement",
     description:
-      "Travel, landscape, portrait, and event photography with professional post-processing. Capturing stories through a carefully crafted lens.",
+      "Professional photoshoots for brands, products, events, and advertisements. High-quality visuals that tell your story and drive engagement.",
     icon: "camera",
-  },
-  {
-    title: "Content Creation",
-    description:
-      "End-to-end content strategy — scriptwriting, shooting, editing, and delivery. Optimized for YouTube, Instagram, and social media growth.",
-    icon: "pen-tool",
-  },
-  {
-    title: "Web Development",
-    description:
-      "Custom portfolio websites, landing pages, and web applications built with modern tools like Astro, React, and Tailwind CSS.",
-    icon: "code",
   },
 ] as const;
