@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="py-20 sm:py-24">
+    <div class="container-custom">
+      <div class="mx-auto max-w-2xl">
+        <!-- Back link -->
+        <a
+          href="/blog"
+          class="mb-8 inline-flex items-center gap-2 text-sm text-(--color-text-secondary) hover:text-(--color-text) transition-colors"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+          </svg>
+          Back to Blog
+        </a>
+
+        <!-- Header -->
+        <header class="mb-10">
+          <div class="flex flex-wrap items-center gap-3 text-sm text-(--color-text-secondary) font-mono">
+            <time datetime={post.data.date.toISOString()}>
+              {post.data.date.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+            {post.data.tags.length > 0 && (
+              <>
+                <span>&middot;</span>
+                <div class="flex gap-2">
+                  {post.data.tags.map((tag: string) => (
+                    <span class="rounded-full bg-(--color-bg-secondary) px-2.5 py-0.5 text-xs font-mono">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            {post.data.title}
+          </h1>
+
+          <p class="mt-4 text-lg text-(--color-text-secondary) leading-relaxed">
+            {post.data.description}
+          </p>
+        </header>
+
+        {/* Cover image */}
+        {post.data.image && (
+          <div class="mb-10 overflow-hidden rounded-xl border border-(--color-border)">
+            <img
+              src={post.data.image}
+              alt={post.data.title}
+              class="w-full"
+              loading="lazy"
+            />
+          </div>
+        )}
+
+        <!-- Content -->
+        <div class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-(--color-accent) prose-a:no-underline hover:prose-a:underline prose-code:rounded prose-code:bg-(--color-bg-secondary) prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:border prose-pre:border-(--color-border)">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

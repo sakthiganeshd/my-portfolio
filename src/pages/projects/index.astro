@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import Card from "../../components/ui/Card.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Projects" description="Explore my portfolio of engineering and creative projects.">
+  <section class="py-24 sm:py-32">
+    <div class="container-custom">
+      <SectionHeading
+        label="Portfolio"
+        title="Projects"
+        subtitle="A collection of my work spanning web development, creative production, and entrepreneurial ventures."
+      />
+
+      {
+        projects.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <Card
+                title={project.data.title}
+                description={project.data.description}
+                href={`/projects/${project.id}`}
+                tags={project.data.tags}
+                date={project.data.date}
+                image={project.data.image}
+              />
+            ))}
+          </div>
+        ) : (
+          <p class="text-center text-(--color-text-secondary) py-12">
+            Projects coming soon. Check back later!
+          </p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

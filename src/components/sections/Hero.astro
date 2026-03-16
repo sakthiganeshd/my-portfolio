@@ -1,0 +1,58 @@
+---
+import Button from "../ui/Button.astro";
+import { SITE } from "../../lib/constants";
+---
+
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
+  <!-- Animated gradient orbs -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-(--color-accent)/20 blur-[100px] animate-float"></div>
+    <div class="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/15 blur-[100px] animate-float" style="animation-delay: -3s;"></div>
+    <div class="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/10 blur-[100px] animate-float" style="animation-delay: -5s;"></div>
+  </div>
+
+  <!-- Dot grid pattern -->
+  <div class="pointer-events-none absolute inset-0 -z-10 dot-grid opacity-30 dark:opacity-[0.07]"></div>
+
+  <div class="container-custom py-20">
+    <div class="max-w-4xl">
+      <!-- Status badge -->
+      <div
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-bg-secondary)/80 backdrop-blur-sm px-4 py-1.5 text-sm text-(--color-text-secondary)"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-(--color-accent)"></span>
+        </span>
+        Software Engineer @ Aptean
+      </div>
+
+      <!-- Heading -->
+      <h1 class="font-display text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl xl:text-9xl">
+        Hey, I'm
+        <br />
+        Sakthi<span class="text-(--color-accent)">.</span>
+        <br />
+        <span class="italic font-normal">I build & create.</span>
+      </h1>
+
+      <p class="mt-8 max-w-xl text-lg leading-relaxed text-(--color-text-secondary) sm:text-xl">
+        A tech guy with a camera, a bike, and a curiosity problem.
+        <span class="text-(--color-text)">Engineer. Videographer. Photographer. Rider.</span>
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <Button href="/projects" size="lg">
+          View My Work
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </Button>
+        <Button href="/contact" variant="outline" size="lg">
+          Get In Touch
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import { SITE } from "../lib/constants";
+---
+
+<BaseLayout title="About" description={`Learn more about ${SITE.name}`}>
+  <section class="py-24 sm:py-32">
+    <div class="container-custom">
+      <div class="mx-auto max-w-3xl">
+        <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-3">About</p>
+        <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          Engineer by trade,<br />
+          <span class="italic font-normal text-(--color-text-secondary)">creative by heart.</span>
+        </h1>
+
+        <!-- Profile area -->
+        <div class="mt-12 flex flex-col items-start gap-8 sm:flex-row sm:items-center">
+          <div class="h-32 w-32 flex-shrink-0 overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)">
+            <!-- Replace with your photo -->
+            <div class="flex h-full w-full items-center justify-center text-4xl">
+              �
+            </div>
+          </div>
+          <div>
+            <h2 class="font-display text-2xl font-bold">{SITE.name}</h2>
+            <p class="mt-1 text-(--color-text-secondary)">
+              Software Engineer @ Aptean &middot; Creative Professional
+            </p>
+            <p class="mt-1 text-sm font-mono text-(--color-text-secondary)">
+              📍 Bangalore, India
+            </p>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="mt-12 space-y-6 text-lg leading-relaxed text-(--color-text-secondary)">
+          <p>
+            I'm a <span class="text-(--color-text)">Software Engineer at Aptean</span> working primarily around
+            <span class="text-(--color-text)">Microsoft Dynamics 365 Business Central</span>. I've worked across
+            multiple squads — BC Upgrade, GA Team, Hulk Team, CST — which means I've seen different
+            sides of the product and understand both the code and the customer.
+          </p>
+
+          <p>
+            On the engineering side, I work with <span class="text-(--color-text)">AL language, BC app architecture</span>
+            (Connect, Add-on, Library, Dependency apps), and extension development. I don't just write code —
+            I understand how systems actually work in real businesses. Currently sharpening my skills toward
+            Business Central certifications.
+          </p>
+
+          <p>
+            But here's where I'm different from most devs. I'm also a
+            <span class="text-(--color-text)">videographer, photographer, and content creator</span>.
+            Whether it's a cinematic travel film, a brand video, an event shoot, or a social media reel —
+            I bring the same attention to detail I apply to my code.
+          </p>
+
+          <p>
+            And when I'm not coding or behind the camera, you'll probably find me on my bike.
+            I once rode <span class="text-(--color-text)">Bangalore → Madurai in 6.5 hours</span> (including a tea break).
+            My dream ride? <span class="text-(--color-text)">Kanyakumari → Kashmir → back</span>, with a Leh circuit through
+            Manali, Hanle, Umling La, Pangong, Turtuk, Kargil, and Srinagar. 800 km/day is my kind of pace.
+          </p>
+
+          <p>
+            I'm constantly leveling up — improving my communication, learning new languages,
+            and exploring paths beyond the conventional. Developer, creator, traveler, builder.
+            I don't want the template life.
+          </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="mt-16 grid gap-8 sm:grid-cols-2">
+          <div>
+            <h3 class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-4">
+              Engineering
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {["Dynamics 365 BC", "AL Language", "Business Central", "TypeScript", "React", "Astro", "Node.js", "C/AL", "Azure DevOps"].map((skill) => (
+                <span class="rounded-full border border-(--color-border) bg-(--color-bg-secondary) px-3 py-1 text-sm font-mono">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-4">
+              Creative
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {["Premiere Pro", "After Effects", "DaVinci Resolve", "Lightroom", "Photoshop", "Videography", "Photography"].map((skill) => (
+                <span class="rounded-full border border-(--color-border) bg-(--color-bg-secondary) px-3 py-1 text-sm font-mono">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Life Beyond Code -->
+        <div class="mt-16">
+          <h3 class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-4">
+            Beyond Code
+          </h3>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-secondary) p-5">
+              <span class="text-2xl">🏍️</span>
+              <h4 class="mt-2 font-display font-semibold">Rider</h4>
+              <p class="mt-1 text-sm text-(--color-text-secondary)">Long-distance bike touring. BLR→MDU in 6.5hrs. Planning K2K.</p>
+            </div>
+            <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-secondary) p-5">
+              <span class="text-2xl">📈</span>
+              <h4 class="mt-2 font-display font-semibold">Investor</h4>
+              <p class="mt-1 text-sm text-(--color-text-secondary)">Active stock market investor with disciplined portfolio buckets.</p>
+            </div>
+            <div class="rounded-2xl border border-(--color-border) bg-(--color-bg-secondary) p-5">
+              <span class="text-2xl">✈️</span>
+              <h4 class="mt-2 font-display font-semibold">Traveler</h4>
+              <p class="mt-1 text-sm text-(--color-text-secondary)">Exploring India one ride at a time. Camera always in the bag.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-16 flex flex-wrap gap-4">
+          <Button href="/contact" size="lg">
+            Get In Touch
+          </Button>
+          <Button href="/projects" variant="outline" size="lg">
+            View My Work
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

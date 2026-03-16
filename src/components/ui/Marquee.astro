@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: string[];
+  speed?: number;
+  class?: string;
+}
+
+const { items, speed = 30, class: className = "" } = Astro.props;
+const doubled = [...items, ...items];
+---
+
+<div
+  class:list={["overflow-hidden border-y border-(--color-border) py-4", className]}
+  style={`--duration: ${speed}s`}
+>
+  <div class="animate-marquee flex whitespace-nowrap">
+    {
+      doubled.map((item) => (
+        <span class="mx-4 flex items-center gap-4 text-lg font-display font-medium text-(--color-text-secondary) sm:text-xl">
+          {item}
+          <span class="text-(--color-accent)">&#x2726;</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

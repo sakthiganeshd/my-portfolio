@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+---
+
+<BaseLayout title="Gallery" description="Photography and videography work">
+  <section class="py-24 sm:py-32">
+    <div class="container-custom">
+      <SectionHeading
+        label="Visual Work"
+        title="Gallery"
+        subtitle="A showcase of my photography, videography, and creative work."
+      />
+
+      <!-- Filter tabs -->
+      <div class="mb-12 flex flex-wrap gap-2">
+        <button
+          class="gallery-filter active rounded-full bg-(--color-accent) px-5 py-2 text-sm font-medium text-(--color-bg) transition-all"
+          data-filter="all"
+        >
+          All
+        </button>
+        <button
+          class="gallery-filter rounded-full border border-(--color-border) px-5 py-2 text-sm font-medium text-(--color-text-secondary) transition-all hover:border-(--color-accent) hover:text-(--color-accent)"
+          data-filter="photo"
+        >
+          Photography
+        </button>
+        <button
+          class="gallery-filter rounded-full border border-(--color-border) px-5 py-2 text-sm font-medium text-(--color-text-secondary) transition-all hover:border-(--color-accent) hover:text-(--color-accent)"
+          data-filter="video"
+        >
+          Videography
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="columns-1 gap-4 sm:columns-2 lg:columns-3" id="gallery-grid">
+        {[
+          { src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&h=400&fit=crop", alt: "Misty mountain landscape", category: "photo" },
+          { src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&h=800&fit=crop", alt: "Behind the scenes — video shoot", category: "video" },
+          { src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop", alt: "Golden hour over the valley", category: "photo" },
+          { src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=400&fit=crop", alt: "Cinematic frame — brand film", category: "video" },
+          { src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&h=700&fit=crop", alt: "Portrait in natural light", category: "photo" },
+          { src: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=600&h=400&fit=crop", alt: "On-set — film production", category: "video" },
+          { src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=600&fit=crop", alt: "Road through the hills", category: "photo" },
+          { src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&h=400&fit=crop", alt: "Gear setup — camera & lens", category: "photo" },
+          { src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=600&fit=crop", alt: "Travel diary — sunset ride", category: "photo" },
+        ].map((item) => (
+          <div
+            class="gallery-item group mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-(--color-border) relative"
+            data-category={item.category}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              class="w-full transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+              <span class="text-white text-sm font-medium">{item.alt}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll(".gallery-filter");
+  const items = document.querySelectorAll(".gallery-item");
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      const category = filter.getAttribute("data-filter");
+
+      // Update active state
+      filters.forEach((f) => {
+        f.classList.remove("active", "bg-(--color-accent)", "text-(--color-bg)");
+        f.classList.add("border", "border-(--color-border)", "text-(--color-text-secondary)");
+      });
+      filter.classList.add("active", "bg-(--color-accent)", "text-(--color-bg)");
+      filter.classList.remove("border", "border-(--color-border)", "text-(--color-text-secondary)");
+
+      // Filter items
+      items.forEach((item) => {
+        if (category === "all" || item.getAttribute("data-category") === category) {
+          (item as HTMLElement).style.display = "";
+        } else {
+          (item as HTMLElement).style.display = "none";
+        }
+      });
+    });
+  });
+</script>

@@ -1,17 +1,184 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/sections/Hero.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Card from "../components/ui/Card.astro";
+import Button from "../components/ui/Button.astro";
+import Marquee from "../components/ui/Marquee.astro";
+import { SERVICES } from "../lib/constants";
+import { getCollection } from "astro:content";
 
+const featuredProjects = (await getCollection("projects"))
+  .filter((p) => p.data.featured && !p.data.tags.includes("draft"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const recentPosts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const marqueeItems = [
+  "Dynamics 365 BC", "AL Language", "Business Central", "Astro", "React", "TypeScript",
+  "Premiere Pro", "After Effects", "Lightroom", "Photography",
+  "Video Production", "Travel Films", "Bike Touring",
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- Hero -->
+  <Hero />
+
+  <!-- Marquee Strip -->
+  <Marquee items={marqueeItems} />
+
+  <!-- Featured Projects -->
+  <section class="py-24 sm:py-32">
+    <div class="container-custom">
+      <SectionHeading
+        label="Selected Work"
+        title="Featured Projects"
+        subtitle="A selection of my recent work across engineering and creative projects."
+      />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          featuredProjects.map((project) => (
+            <Card
+              title={project.data.title}
+              description={project.data.description}
+              href={`/projects/${project.id}`}
+              tags={project.data.tags}
+              date={project.data.date}
+              image={project.data.image}
+            />
+          ))
+        }
+      </div>
+      {
+        featuredProjects.length === 0 && (
+          <p class="text-center text-(--color-text-secondary)">
+            Projects coming soon.
+          </p>
+        )
+      }
+      <div class="mt-12 text-center">
+        <Button href="/projects" variant="outline">
+          View All Projects
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (Bento Grid) -->
+  <section class="py-24 sm:py-32 border-t border-(--color-border)">
+    <div class="container-custom">
+      <SectionHeading
+        label="What I Do"
+        title="Services"
+        subtitle="I blend engineering and creativity to deliver exceptional digital experiences."
+      />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SERVICES.map((service, i) => (
+            <div
+              class:list={[
+                "group rounded-2xl border border-(--color-border) bg-(--color-bg) p-6 transition-all duration-500 hover:border-(--color-accent)/40 hover:shadow-lg hover:shadow-(--color-accent)/5",
+                i === 0 && "sm:col-span-2 lg:col-span-2",
+                i === 3 && "sm:col-span-2 lg:col-span-2",
+              ]}
+            >
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-(--color-accent)/10 text-(--color-accent) transition-colors group-hover:bg-(--color-accent) group-hover:text-(--color-bg)">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  {service.icon === "code" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  )}
+                  {service.icon === "video" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  )}
+                  {service.icon === "camera" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  )}
+                  {service.icon === "pen-tool" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  )}
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-semibold">{service.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">
+                {service.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Blog Posts -->
+  <section class="py-24 sm:py-32 border-t border-(--color-border)">
+    <div class="container-custom">
+      <SectionHeading
+        label="Latest Writing"
+        title="From the Blog"
+        subtitle="Thoughts on engineering, creativity, and building things."
+      />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          recentPosts.map((post) => (
+            <Card
+              title={post.data.title}
+              description={post.data.description}
+              href={`/blog/${post.id}`}
+              tags={post.data.tags}
+              date={post.data.date}
+              image={post.data.image}
+            />
+          ))
+        }
+      </div>
+      {
+        recentPosts.length === 0 && (
+          <p class="text-center text-(--color-text-secondary)">
+            Blog posts coming soon.
+          </p>
+        )
+      }
+      <div class="mt-12 text-center">
+        <Button href="/blog" variant="outline">
+          Read All Posts
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="border-t border-(--color-border)">
+    <div class="container-custom py-24 sm:py-32">
+      <div class="relative overflow-hidden rounded-3xl bg-(--color-bg-secondary) border border-(--color-border) p-12 sm:p-16 text-center">
+        <div class="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-(--color-accent)/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-4">Let's Collaborate</p>
+        <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          Got a project in mind?
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-lg text-(--color-text-secondary)">
+          I'd love to hear about it. Let's create something amazing together.
+        </p>
+        <div class="mt-8">
+          <Button href="/contact" size="lg">
+            Start a Conversation
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

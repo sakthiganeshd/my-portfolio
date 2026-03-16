@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import Card from "../../components/ui/Card.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Blog" description="Thoughts on engineering, creativity, and building things.">
+  <section class="py-24 sm:py-32">
+    <div class="container-custom">
+      <SectionHeading
+        label="Blog"
+        title="Thoughts & Writing"
+        subtitle="Thoughts on engineering, creativity, and building things."
+      />
+
+      {
+        posts.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <Card
+                title={post.data.title}
+                description={post.data.description}
+                href={`/blog/${post.id}`}
+                tags={post.data.tags}
+                date={post.data.date}
+                image={post.data.image}
+              />
+            ))}
+          </div>
+        ) : (
+          <p class="text-center text-(--color-text-secondary) py-12">
+            Blog posts coming soon. Check back later!
+          </p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

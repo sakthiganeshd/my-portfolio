@@ -1,0 +1,104 @@
+---
+import { NAV_LINKS, SITE } from "../../lib/constants";
+import ThemeToggle from "../ui/ThemeToggle.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
+  <nav class="glass rounded-2xl px-2 py-2 flex items-center gap-1 max-w-fit">
+    <!-- Logo -->
+    <a href="/" class="font-display text-base font-bold tracking-tight px-3 py-1.5 rounded-xl hover:bg-(--color-bg-secondary) transition-colors">
+      {SITE.name}<span class="text-(--color-accent)">.</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-0.5 ml-1">
+      {
+        NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "rounded-xl px-3 py-1.5 text-sm font-medium transition-all duration-200",
+              currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href))
+                ? "bg-(--color-accent) text-(--color-bg)"
+                : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex items-center gap-1 ml-1">
+      <ThemeToggle />
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden rounded-xl p-2 text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary) transition-colors"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            id="menu-icon"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-40 hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-overlay"></div>
+  <div class="absolute right-4 top-20 w-64 glass rounded-2xl p-3">
+    <ul class="space-y-1">
+      {
+        NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                "block rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200",
+                currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href))
+                  ? "bg-(--color-accent) text-(--color-bg)"
+                  : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<!-- Spacer for fixed header -->
+<div class="h-20"></div>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const overlay = document.getElementById("mobile-overlay");
+  const icon = document.getElementById("menu-icon");
+
+  function toggleMenu() {
+    const isOpen = !menu?.classList.contains("hidden");
+    menu?.classList.toggle("hidden");
+    icon?.setAttribute(
+      "d",
+      isOpen ? "M4 6h16M4 12h16M4 18h16" : "M6 18L18 6M6 6l12 12",
+    );
+    btn?.setAttribute("aria-expanded", String(!isOpen));
+  }
+
+  btn?.addEventListener("click", toggleMenu);
+  overlay?.addEventListener("click", toggleMenu);
+</script>

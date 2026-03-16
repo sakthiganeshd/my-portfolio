@@ -20,5 +20,11 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# database
+data/
+
+# drizzle
+drizzle/
+
 # jetbrains setting folder
 .idea/
