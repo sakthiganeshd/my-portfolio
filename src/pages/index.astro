@@ -5,13 +5,9 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
 import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import Marquee from "../components/ui/Marquee.astro";
+import Counter from "../components/ui/Counter.tsx";
 import { SERVICES } from "../lib/constants";
 import { getCollection } from "astro:content";
-
-const featuredProjects = (await getCollection("projects"))
-  .filter((p) => p.data.featured && !p.data.tags.includes("draft"))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
 
 const recentPosts = (await getCollection("blog"))
   .filter((p) => !p.data.draft)
@@ -19,9 +15,9 @@ const recentPosts = (await getCollection("blog"))
   .slice(0, 3);
 
 const marqueeItems = [
-  "Dynamics 365 BC", "AL Language", "Business Central", "Astro", "React", "TypeScript",
-  "Premiere Pro", "After Effects", "Lightroom", "Photography",
-  "Video Production", "Travel Films", "Bike Touring",
+  "ERP Solutions", "Product Development", "Low-Code + AI", "Process Automation",
+  "Premiere Pro", "Photoshop", "CapCut", "Content Creation",
+  "Systems Thinking", "Business Operations", "Visual Storytelling",
 ];
 ---
 
@@ -32,45 +28,220 @@ const marqueeItems = [
   <!-- Marquee Strip -->
   <Marquee items={marqueeItems} />
 
-  <!-- Featured Projects -->
-  <section class="py-24 sm:py-32">
+  <!-- Stats Section -->
+  <section class="py-20 sm:py-28 relative overflow-hidden">
+    <!-- Background glow -->
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-(--color-accent)/8 blur-[150px]"></div>
+    </div>
     <div class="container-custom">
-      <SectionHeading
-        label="Selected Work"
-        title="Featured Projects"
-        subtitle="A selection of my recent work across engineering and creative projects."
-      />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          featuredProjects.map((project) => (
-            <Card
-              title={project.data.title}
-              description={project.data.description}
-              href={`/projects/${project.id}`}
-              tags={project.data.tags}
-              date={project.data.date}
-              image={project.data.image}
-            />
-          ))
-        }
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        <div class="group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/60 backdrop-blur-md p-8 text-center transition-all duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10">
+          <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent) transition-transform duration-500 group-hover:scale-110">
+            <Counter client:visible end={6} suffix="+" />
+          </div>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">Products Built</p>
+          <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
+        </div>
+        <div class="group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/60 backdrop-blur-md p-8 text-center transition-all duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10">
+          <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent) transition-transform duration-500 group-hover:scale-110">
+            <Counter client:visible end={3} suffix="+" />
+          </div>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">Years Experience</p>
+          <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
+        </div>
+        <div class="group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/60 backdrop-blur-md p-8 text-center transition-all duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10">
+          <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent) transition-transform duration-500 group-hover:scale-110">
+            <Counter client:visible end={25} suffix="K+" />
+          </div>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">KMs on Motorcycle</p>
+          <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
+        </div>
+        <div class="group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/60 backdrop-blur-md p-8 text-center transition-all duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10">
+          <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent) transition-transform duration-500 group-hover:scale-110">
+            <Counter client:visible end={15} suffix="K+" />
+          </div>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">KMs Driven</p>
+          <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
+        </div>
       </div>
-      {
-        featuredProjects.length === 0 && (
-          <p class="text-center text-(--color-text-secondary)">
-            Projects coming soon.
-          </p>
-        )
-      }
-      <div class="mt-12 text-center">
-        <Button href="/projects" variant="outline">
-          View All Projects
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="py-24 sm:py-32 border-t border-(--color-border) relative overflow-hidden">
+    <!-- Animated scrolling blurred background -->
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div class="gallery-scroll-bg flex gap-4 absolute top-0 left-0 h-full" style="width: max-content;">
+        {[
+          "/gallery/1773755714311-221ad0bb.jpeg",
+          "/gallery/1773755714259-979243f0.jpeg",
+          "/gallery/1773755714274-e4226b20.jpeg",
+          "/gallery/1773755714236-d7e3a3d7.jpeg",
+          "/gallery/1773755714344-fd7d2559.jpeg",
+          "/gallery/1773755714284-b5966a28.jpeg",
+          "/gallery/1773755714229-db634d8b.jpeg",
+          "/gallery/1773755714336-973f3679.jpeg",
+          "/gallery/1773755714211-fa7dbca1.jpeg",
+          "/gallery/1773755714278-a7b795f2.jpeg",
+          "/gallery/1773755714311-221ad0bb.jpeg",
+          "/gallery/1773755714259-979243f0.jpeg",
+          "/gallery/1773755714274-e4226b20.jpeg",
+          "/gallery/1773755714236-d7e3a3d7.jpeg",
+          "/gallery/1773755714344-fd7d2559.jpeg",
+          "/gallery/1773755714284-b5966a28.jpeg",
+          "/gallery/1773755714229-db634d8b.jpeg",
+          "/gallery/1773755714336-973f3679.jpeg",
+          "/gallery/1773755714211-fa7dbca1.jpeg",
+          "/gallery/1773755714278-a7b795f2.jpeg",
+        ].map((src) => (
+          <img src={src} class="h-full w-[400px] object-cover shrink-0 opacity-40 blur-[6px]" loading="lazy" alt="" />
+        ))}
+      </div>
+      <div class="absolute inset-0 bg-(--color-bg)/20"></div>
+    </div>
+
+    <div class="container-custom relative z-10">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14 gap-4">
+        <div>
+          <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-2">Visual Stories</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Gallery</h2>
+          <p class="mt-3 max-w-lg text-(--color-text-secondary)">Moments captured through my lens — travel, rides, and everyday beauty.</p>
+        </div>
+        <Button href="/gallery" variant="outline">
+          View All
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </Button>
       </div>
+
+      <!-- Two-column layout: Shuffle Card + Photo Stack -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+
+        <!-- Left: Hero shuffle card -->
+        <div class="relative h-[550px] sm:h-[680px] rounded-3xl overflow-hidden border border-(--color-border) shadow-2xl shadow-black/20" id="shuffle-card">
+          <img id="shuffle-img-a" src="/gallery/1773755714311-221ad0bb.jpeg" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out opacity-100" alt="Gallery showcase" />
+          <img id="shuffle-img-b" src="/gallery/1773755714259-979243f0.jpeg" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out opacity-0" alt="Gallery showcase" />
+          <!-- Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+            <p class="font-mono text-xs uppercase tracking-widest text-white/60 mb-1">Featured Photo</p>
+            <p class="font-display text-xl sm:text-2xl font-bold text-white">Through My Lens</p>
+          </div>
+          <!-- Auto-shuffle progress bar -->
+          <div class="absolute top-0 left-0 right-0 h-1 bg-white/10">
+            <div id="shuffle-progress" class="h-full bg-(--color-accent) w-0"></div>
+          </div>
+        </div>
+
+        <!-- Right: Scattered photo stack → links to gallery -->
+        <a href="/gallery" class="group relative h-[550px] sm:h-[680px] block cursor-pointer" id="photo-stack">
+          {[
+            { src: "/gallery/1773755714200-55d59546.jpeg", style: "top: 8%; left: 5%; width: 55%; transform: rotate(-6deg);" },
+            { src: "/gallery/1773755714205-caa8eb23.jpeg", style: "top: 5%; right: 5%; width: 50%; transform: rotate(4deg);" },
+            { src: "/gallery/1773755714249-772447c3.jpeg", style: "bottom: 15%; left: 10%; width: 48%; transform: rotate(3deg);" },
+            { src: "/gallery/1773755714268-3f18d98f.jpeg", style: "bottom: 8%; right: 8%; width: 52%; transform: rotate(-3deg);" },
+            { src: "/gallery/1773755714253-15c560da.jpeg", style: "top: 30%; left: 20%; width: 55%; transform: rotate(-2deg);" },
+          ].map((photo, i) => (
+            <div
+              class="photo-stack-item absolute rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl transition-all duration-700 hover:z-30 hover:scale-105"
+              style={photo.style}
+              data-index={i}
+            >
+              <img src={photo.src} class="h-full w-full object-cover aspect-[4/3]" loading="lazy" alt="" />
+            </div>
+          ))}
+          <!-- "View Gallery" overlay -->
+          <div class="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+            <div class="rounded-full bg-black/70 backdrop-blur-md px-8 py-4 flex items-center gap-3 border border-white/10 shadow-2xl">
+              <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="text-white font-semibold text-sm">View All Photos</span>
+              <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
+
+  <script>
+    // Image shuffle every 4 seconds
+    const shuffleImages = [
+      "/gallery/1773755714311-221ad0bb.jpeg",
+      "/gallery/1773755714259-979243f0.jpeg",
+      "/gallery/1773755714274-e4226b20.jpeg",
+      "/gallery/1773755714236-d7e3a3d7.jpeg",
+      "/gallery/1773755714344-fd7d2559.jpeg",
+      "/gallery/1773755714284-b5966a28.jpeg",
+      "/gallery/1773755714229-db634d8b.jpeg",
+      "/gallery/1773755714211-fa7dbca1.jpeg",
+      "/gallery/1773755714336-973f3679.jpeg",
+      "/gallery/1773755714278-a7b795f2.jpeg",
+      "/gallery/1773755714200-55d59546.jpeg",
+      "/gallery/1773755714271-45e634e3.jpeg",
+    ];
+
+    const imgA = document.getElementById("shuffle-img-a") as HTMLImageElement;
+    const imgB = document.getElementById("shuffle-img-b") as HTMLImageElement;
+    const progress = document.getElementById("shuffle-progress") as HTMLDivElement;
+    let currentIndex = 0;
+    let showingA = true;
+
+    if (imgA && imgB && progress) {
+      // Progress bar animation
+      progress.style.transition = "width 4s linear";
+
+      const nextImage = () => {
+        currentIndex = (currentIndex + 1) % shuffleImages.length;
+        const nextSrc = shuffleImages[currentIndex];
+
+        if (showingA) {
+          imgB.src = nextSrc;
+          imgA.style.opacity = "0";
+          imgB.style.opacity = "1";
+        } else {
+          imgA.src = nextSrc;
+          imgB.style.opacity = "0";
+          imgA.style.opacity = "1";
+        }
+        showingA = !showingA;
+
+        // Reset progress
+        progress.style.transition = "none";
+        progress.style.width = "0%";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            progress.style.transition = "width 4s linear";
+            progress.style.width = "100%";
+          });
+        });
+      };
+
+      // Start progress
+      requestAnimationFrame(() => {
+        progress.style.width = "100%";
+      });
+
+      setInterval(nextImage, 4000);
+    }
+
+    // Photo stack shuffle animation
+    const stackItems = document.querySelectorAll(".photo-stack-item");
+    if (stackItems.length > 0) {
+      setInterval(() => {
+        const randomItem = stackItems[Math.floor(Math.random() * stackItems.length)] as HTMLElement;
+        const randomRotate = (Math.random() - 0.5) * 12;
+        const randomX = (Math.random() - 0.5) * 20;
+        const randomY = (Math.random() - 0.5) * 20;
+        randomItem.style.transform = `rotate(${randomRotate}deg) translate(${randomX}px, ${randomY}px)`;
+      }, 2500);
+    }
+  </script>
 
   <!-- Services (Bento Grid) -->
   <section class="py-24 sm:py-32 border-t border-(--color-border)">

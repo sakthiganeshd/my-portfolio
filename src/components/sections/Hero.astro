@@ -1,5 +1,6 @@
 ---
 import Button from "../ui/Button.astro";
+import TypingText from "../ui/TypingText.tsx";
 import { SITE } from "../../lib/constants";
 ---
 
@@ -16,15 +17,16 @@ import { SITE } from "../../lib/constants";
 
   <div class="container-custom py-20">
     <div class="max-w-4xl">
-      <!-- Status badge -->
+      <!-- Terminal-style badge -->
       <div
-        class="mb-8 inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-bg-secondary)/80 backdrop-blur-sm px-4 py-1.5 text-sm text-(--color-text-secondary)"
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-bg-secondary)/80 backdrop-blur-sm px-4 py-1.5 text-sm font-mono"
       >
         <span class="relative flex h-2 w-2">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-75"></span>
           <span class="relative inline-flex h-2 w-2 rounded-full bg-(--color-accent)"></span>
         </span>
-        Software Engineer @ Aptean
+        <span class="text-(--color-accent)">~</span>
+        <span class="text-(--color-text-secondary)">Product Builder &middot; ERP Developer &middot; Low-Code + AI</span>
       </div>
 
       <!-- Heading -->
@@ -32,9 +34,15 @@ import { SITE } from "../../lib/constants";
         Hey, I'm
         <br />
         DSG<span class="text-(--color-accent)">.</span>
-        <br />
-        <span class="italic font-normal">I build & create.</span>
       </h1>
+
+      <!-- Typing animation subtitle -->
+      <div class="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl italic font-normal text-(--color-text-secondary)">
+        <TypingText
+          client:load
+          words={["I build products that matter.", "I solve real business problems.", "I create visual stories.", "I ride far."]}
+        />
+      </div>
 
       <p class="mt-8 max-w-xl text-lg leading-relaxed text-(--color-text-secondary) sm:text-xl">
         A tech guy with a camera, a bike, and a curiosity problem.

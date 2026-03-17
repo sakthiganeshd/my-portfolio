@@ -1,8 +1,8 @@
 export const SITE = {
-  name: "Sakthi Ganesh D",
-  title: "Software Engineer & Creator",
+  name: "Sakthi Ganesh",
+  title: "Product Builder | ERP Developer | Low-Code + AI",
   description:
-    "Software Engineer at Aptean, Content Creator. Building enterprise systems by day, creating visual stories by night.",
+    "Product-focused developer building business solutions that improve operations, efficiency, and decision-making.",
   url: "https://my-portfolio-production-adf8.up.railway.app",
   ogImage: "/og-image.png",
   email: "sakthiganeshdavamani28@gmail.com",

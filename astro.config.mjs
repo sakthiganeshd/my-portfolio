@@ -12,6 +12,8 @@ export default defineConfig({
   site: 'https://my-portfolio-production-adf8.up.railway.app',
   output: 'static',
   adapter: node({ mode: 'standalone' }),
+  server: { host: '0.0.0.0', port: 4321 },
+  security: { checkOrigin: false },
   integrations: [react(), mdx(), sitemap()],
   image: {
     domains: [],
