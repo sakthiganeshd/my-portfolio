@@ -3,7 +3,7 @@ export const SITE = {
   title: "Product Builder | ERP Developer | Low-Code + AI",
   description:
     "Product-focused developer building business solutions that improve operations, efficiency, and decision-making.",
-  url: "https://my-portfolio-production-adf8.up.railway.app",
+  url: "https://sakthi-ganesh.vercel.app",
   ogImage: "/og-image.png",
   email: "sakthiganeshdavamani28@gmail.com",
 };

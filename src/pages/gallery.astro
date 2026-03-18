@@ -1,19 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
-import { readdir } from "node:fs/promises";
-import { join } from "node:path";
 
-export const prerender = false;
-
-let galleryFiles: string[] = [];
-try {
-  const dir = join(process.cwd(), "public", "gallery");
-  const files = await readdir(dir);
-  galleryFiles = files
-    .filter(f => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
-    .sort((a, b) => b.localeCompare(a));
-} catch {}
+// Build-time: grab all gallery images via glob (no runtime fs needed)
+const galleryGlob = import.meta.glob<{ default: ImageMetadata }>(
+  "/public/gallery/*.{jpeg,jpg,png,webp,avif,gif}",
+  { eager: true }
+);
+const galleryFiles = Object.keys(galleryGlob)
+  .map((path) => path.replace("/public/gallery/", ""))
+  .sort((a, b) => b.localeCompare(a));
 ---
 
 <BaseLayout title="Gallery" description="Photography and visual stories">

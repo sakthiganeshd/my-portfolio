@@ -104,19 +104,5 @@ const pageTitle = title === SITE.title ? `${SITE.name} — ${title}` : `${title}
         }, { passive: true });
       }
     </script>
-
-    <!-- Lightweight page view tracker -->
-    <script>
-      if (!navigator.userAgent.includes("bot")) {
-        fetch("/api/analytics", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            path: window.location.pathname,
-            referrer: document.referrer || null,
-          }),
-        }).catch(() => {});
-      }
-    </script>
   </body>
 </html>
