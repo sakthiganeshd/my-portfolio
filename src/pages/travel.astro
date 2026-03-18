@@ -1,0 +1,1058 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { TRAVEL_TIMELINE } from "../lib/constants";
+
+// Mode config: emoji, color, label
+const modeConfig: Record<string, { emoji: string; color: string; label: string; glow: string }> = {
+  bike:  { emoji: "🏍️", color: "#f97316", label: "Bike Trip",  glow: "rgba(249,115,22,0.3)" },
+  car:   { emoji: "🚗", color: "#3b82f6", label: "Car Trip",   glow: "rgba(59,130,246,0.3)" },
+  bus:   { emoji: "🚌", color: "#a855f7", label: "Bus Trip",   glow: "rgba(168,85,247,0.3)" },
+  train: { emoji: "🚂", color: "#14b8a6", label: "Train Trip", glow: "rgba(20,184,166,0.3)" },
+  trip:  { emoji: "✈️", color: "#eab308", label: "Trip",       glow: "rgba(234,179,8,0.3)" },
+};
+
+// Group trips by year
+const tripsByYear = TRAVEL_TIMELINE.reduce((acc, trip) => {
+  const year = trip.date.split(" ").pop()!;
+  if (!acc[year]) acc[year] = [];
+  acc[year].push(trip);
+  return acc;
+}, {} as Record<string, typeof TRAVEL_TIMELINE[number][]>);
+
+const years = Object.keys(tripsByYear).sort();
+
+// Stats
+const totalTrips = TRAVEL_TIMELINE.length;
+const bikeTrips = TRAVEL_TIMELINE.filter(t => t.mode === "bike").length;
+const carTrips = TRAVEL_TIMELINE.filter(t => t.mode === "car").length;
+const busTrips = TRAVEL_TIMELINE.filter(t => t.mode === "bus").length;
+const trainTrips = TRAVEL_TIMELINE.filter(t => t.mode === "train").length;
+const yearsOfTravel = years.length;
+---
+
+<BaseLayout title="My Travel Timeline" description="46 road trips across South India — bike rides, car adventures, train journeys, and bus escapes.">
+
+  <!-- Floating animated emojis background -->
+  <div class="travel-floating-emojis" aria-hidden="true">
+    <span class="float-emoji float-emoji-1">🏍️</span>
+    <span class="float-emoji float-emoji-2">🗺️</span>
+    <span class="float-emoji float-emoji-3">⛰️</span>
+    <span class="float-emoji float-emoji-4">🌊</span>
+    <span class="float-emoji float-emoji-5">🚗</span>
+    <span class="float-emoji float-emoji-6">🌅</span>
+    <span class="float-emoji float-emoji-7">🏔️</span>
+    <span class="float-emoji float-emoji-8">🚂</span>
+    <span class="float-emoji float-emoji-9">🌴</span>
+    <span class="float-emoji float-emoji-10">📸</span>
+    <span class="float-emoji float-emoji-11">🛤️</span>
+    <span class="float-emoji float-emoji-12">🌿</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+    <!-- Animated background orbs -->
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div class="travel-hero-orb travel-hero-orb-1"></div>
+      <div class="travel-hero-orb travel-hero-orb-2"></div>
+      <div class="travel-hero-orb travel-hero-orb-3"></div>
+    </div>
+
+    <div class="container-custom text-center">
+      <!-- Animated compass -->
+      <div class="travel-compass-wrapper mb-8">
+        <div class="travel-compass">
+          <span class="text-6xl sm:text-7xl travel-spin">🧭</span>
+        </div>
+      </div>
+
+      <p class="font-mono text-sm uppercase tracking-[0.3em] text-(--color-accent) mb-4 travel-fade-in" style="--fade-delay: 0.1s">
+        Explorer's Journal
+      </p>
+
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight travel-fade-in" style="--fade-delay: 0.2s">
+        My Travel
+        <span class="text-gradient relative">
+          Timeline
+          <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none">
+            <path d="M2 8 C50 2, 100 2, 150 8 S250 14, 298 4" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" class="travel-underline-draw"/>
+          </svg>
+        </span>
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl text-(--color-text-secondary) max-w-2xl mx-auto travel-fade-in" style="--fade-delay: 0.4s">
+        Every road tells a story. Here's mine — from the ghats of Kerala to the temples of Tamil Nadu, 
+        one ride at a time. 🛣️
+      </p>
+
+      <!-- Animated Stats Bar -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 0.5s; --stat-color: var(--color-accent)">
+          <span class="travel-stat-emoji">🌍</span>
+          <span class="travel-stat-number" data-count={totalTrips}>0</span>
+          <span class="travel-stat-label">Total Trips</span>
+        </div>
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 0.6s; --stat-color: #f97316">
+          <span class="travel-stat-emoji">🏍️</span>
+          <span class="travel-stat-number" data-count={bikeTrips}>0</span>
+          <span class="travel-stat-label">Bike Rides</span>
+        </div>
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 0.7s; --stat-color: #3b82f6">
+          <span class="travel-stat-emoji">🚗</span>
+          <span class="travel-stat-number" data-count={carTrips}>0</span>
+          <span class="travel-stat-label">Car Trips</span>
+        </div>
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 0.8s; --stat-color: #a855f7">
+          <span class="travel-stat-emoji">🚌</span>
+          <span class="travel-stat-number" data-count={busTrips}>0</span>
+          <span class="travel-stat-label">Bus Rides</span>
+        </div>
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 0.9s; --stat-color: #14b8a6">
+          <span class="travel-stat-emoji">🚂</span>
+          <span class="travel-stat-number" data-count={trainTrips}>0</span>
+          <span class="travel-stat-label">Train Journeys</span>
+        </div>
+        <div class="travel-stat-card travel-fade-in" style="--fade-delay: 1.0s; --stat-color: #eab308">
+          <span class="travel-stat-emoji">📅</span>
+          <span class="travel-stat-number" data-count={yearsOfTravel}>0</span>
+          <span class="travel-stat-label">Years on Road</span>
+        </div>
+      </div>
+
+      <!-- Mode Filter Pills -->
+      <div class="mt-10 flex flex-wrap justify-center gap-3 travel-fade-in" style="--fade-delay: 1.1s">
+        <button class="travel-filter-pill active" data-filter="all">
+          <span>🌍</span> All Trips
+        </button>
+        <button class="travel-filter-pill" data-filter="bike" style="--pill-color: #f97316">
+          <span>🏍️</span> Bike
+        </button>
+        <button class="travel-filter-pill" data-filter="car" style="--pill-color: #3b82f6">
+          <span>🚗</span> Car
+        </button>
+        <button class="travel-filter-pill" data-filter="bus" style="--pill-color: #a855f7">
+          <span>🚌</span> Bus
+        </button>
+        <button class="travel-filter-pill" data-filter="train" style="--pill-color: #14b8a6">
+          <span>🚂</span> Train
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="pb-32 relative overflow-hidden">
+    <div class="container-custom max-w-5xl">
+
+      <!-- The glowing vertical timeline line -->
+      <div class="travel-timeline-container">
+        <div class="travel-timeline-line" aria-hidden="true">
+          <div class="travel-timeline-line-glow"></div>
+        </div>
+
+        {years.map((year, yi) => (
+          <div class="travel-year-group" data-year={year}>
+            <!-- Year Marker -->
+            <div class="travel-year-marker travel-reveal">
+              <div class="travel-year-badge">
+                <span class="travel-year-icon">🗓️</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold">{year}</span>
+                <span class="travel-year-count">{tripsByYear[year].length} trips</span>
+              </div>
+              <div class="travel-year-line"></div>
+            </div>
+
+            <!-- Trip Cards -->
+            {tripsByYear[year].map((trip, ti) => {
+              const config = modeConfig[trip.mode] || modeConfig.trip;
+              const isLeft = ti % 2 === 0;
+              const month = trip.date.split(" ")[0];
+
+              return (
+                <div
+                  class={`travel-card-wrapper travel-reveal ${isLeft ? "travel-card-left" : "travel-card-right"}`}
+                  data-mode={trip.mode}
+                  style={`--card-color: ${config.color}; --card-glow: ${config.glow}; --reveal-delay: ${ti * 0.1}s`}
+                >
+                  <!-- Timeline dot -->
+                  <div class="travel-dot">
+                    <div class="travel-dot-inner">
+                      <span class="travel-dot-ping"></span>
+                    </div>
+                  </div>
+
+                  <!-- Card -->
+                  <div class="travel-card group">
+                    <!-- Accent glow top -->
+                    <div class="travel-card-glow"></div>
+
+                    <!-- Mode emoji badge -->
+                    <div class="travel-card-emoji">
+                      <span class="text-2xl travel-emoji-bounce">{config.emoji}</span>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="travel-card-content">
+                      <div class="travel-card-header">
+                        <span class="travel-card-month">{month}</span>
+                        <span class="travel-card-mode-tag" style={`--tag-color: ${config.color}`}>
+                          {config.label}
+                        </span>
+                      </div>
+                      <h3 class="travel-card-destination">{trip.destination}</h3>
+                      <!-- Animated route line -->
+                      <div class="travel-card-route">
+                        <div class="travel-card-route-line"></div>
+                        <span class="travel-card-route-dot travel-card-route-dot-start"></span>
+                        <span class="travel-card-route-dot travel-card-route-dot-end"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+
+        <!-- End Marker -->
+        <div class="travel-end-marker travel-reveal">
+          <div class="travel-end-badge">
+            <span class="text-4xl travel-spin-slow">🏁</span>
+            <p class="font-display text-lg font-bold mt-2">The Journey Continues...</p>
+            <p class="text-sm text-(--color-text-secondary)">More roads await! 🛤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="py-20 border-t border-(--color-border) relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px]" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); opacity: 0.06;"></div>
+    </div>
+    <div class="container-custom text-center travel-fade-in" style="--fade-delay: 0.2s">
+      <span class="text-5xl mb-4 inline-block travel-emoji-bounce">🌏</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-4">
+        {totalTrips} Trips & Counting
+      </h2>
+      <p class="mt-4 text-(--color-text-secondary) text-lg max-w-xl mx-auto">
+        Every hill, every highway, every sunrise — captured in memories, fueled by wanderlust.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/gallery" class="inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-6 py-3 text-sm font-medium text-black transition-all hover:scale-105 hover:shadow-lg hover:shadow-(--color-accent)/25">
+          📸 View Gallery
+        </a>
+        <a href="/contact" class="inline-flex items-center gap-2 rounded-full border border-(--color-border) px-6 py-3 text-sm font-medium transition-all hover:border-(--color-accent) hover:text-(--color-accent) hover:scale-105">
+          🤝 Let's Ride Together
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ===== FLOATING BACKGROUND EMOJIS ===== */
+  .travel-floating-emojis {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .float-emoji {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.06;
+    animation: travel-float-up linear infinite;
+  }
+
+  .float-emoji-1  { left: 5%;  animation-duration: 18s; animation-delay: 0s; font-size: 2rem; }
+  .float-emoji-2  { left: 15%; animation-duration: 22s; animation-delay: 2s; }
+  .float-emoji-3  { left: 25%; animation-duration: 20s; animation-delay: 4s; font-size: 1.8rem; }
+  .float-emoji-4  { left: 35%; animation-duration: 24s; animation-delay: 1s; }
+  .float-emoji-5  { left: 45%; animation-duration: 19s; animation-delay: 3s; font-size: 2rem; }
+  .float-emoji-6  { left: 55%; animation-duration: 21s; animation-delay: 5s; }
+  .float-emoji-7  { left: 65%; animation-duration: 23s; animation-delay: 0.5s; font-size: 1.8rem; }
+  .float-emoji-8  { left: 75%; animation-duration: 17s; animation-delay: 2.5s; }
+  .float-emoji-9  { left: 82%; animation-duration: 25s; animation-delay: 4.5s; font-size: 2rem; }
+  .float-emoji-10 { left: 90%; animation-duration: 20s; animation-delay: 1.5s; }
+  .float-emoji-11 { left: 10%; animation-duration: 26s; animation-delay: 6s; font-size: 1.8rem; }
+  .float-emoji-12 { left: 70%; animation-duration: 22s; animation-delay: 3.5s; }
+
+  @keyframes travel-float-up {
+    0% {
+      transform: translateY(110vh) rotate(0deg) scale(0.8);
+      opacity: 0;
+    }
+    10% { opacity: 0.07; }
+    90% { opacity: 0.07; }
+    100% {
+      transform: translateY(-10vh) rotate(360deg) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  /* ===== HERO ORBS ===== */
+  .travel-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+  }
+
+  .travel-hero-orb-1 {
+    width: 500px; height: 500px;
+    top: -20%; right: -10%;
+    background: var(--color-accent);
+    opacity: 0.08;
+    animation: travel-orb-pulse 6s ease-in-out infinite alternate;
+  }
+
+  .travel-hero-orb-2 {
+    width: 400px; height: 400px;
+    bottom: -30%; left: -5%;
+    background: #8b5cf6;
+    opacity: 0.06;
+    animation: travel-orb-pulse 8s ease-in-out infinite alternate-reverse;
+  }
+
+  .travel-hero-orb-3 {
+    width: 300px; height: 300px;
+    top: 20%; left: 30%;
+    background: #06b6d4;
+    opacity: 0.05;
+    animation: travel-orb-pulse 7s ease-in-out infinite alternate;
+    animation-delay: 2s;
+  }
+
+  @keyframes travel-orb-pulse {
+    0% { transform: scale(1); opacity: 0.05; }
+    100% { transform: scale(1.3); opacity: 0.12; }
+  }
+
+  /* ===== COMPASS ===== */
+  .travel-compass-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .travel-compass {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .travel-compass::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px dashed var(--color-accent);
+    opacity: 0.3;
+    animation: travel-compass-ring 10s linear infinite;
+  }
+
+  @keyframes travel-compass-ring {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .travel-spin {
+    display: inline-block;
+    animation: travel-spin-anim 4s ease-in-out infinite;
+  }
+
+  @keyframes travel-spin-anim {
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+  }
+
+  .travel-spin-slow {
+    display: inline-block;
+    animation: travel-spin-slow-anim 8s linear infinite;
+  }
+
+  @keyframes travel-spin-slow-anim {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ===== UNDERLINE DRAW ===== */
+  .travel-underline-draw {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: travel-draw 1.5s ease-out 0.5s forwards;
+  }
+
+  @keyframes travel-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* ===== FADE-IN ANIMATION ===== */
+  .travel-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: travel-fade-in-anim 0.6s ease-out forwards;
+    animation-delay: var(--fade-delay, 0s);
+  }
+
+  @keyframes travel-fade-in-anim {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== STAT CARDS ===== */
+  .travel-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1.25rem 0.75rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .travel-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--stat-color);
+    transform: scaleX(0);
+    transition: transform 0.5s ease;
+  }
+
+  .travel-stat-card:hover {
+    border-color: var(--stat-color);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px -5px var(--stat-color);
+  }
+
+  .travel-stat-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .travel-stat-emoji {
+    font-size: 1.75rem;
+    animation: travel-emoji-wiggle 2s ease-in-out infinite;
+    animation-delay: calc(var(--fade-delay, 0s) + 1s);
+  }
+
+  @keyframes travel-emoji-wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+  }
+
+  .travel-stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--stat-color);
+    line-height: 1;
+  }
+
+  .travel-stat-label {
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+  }
+
+  /* ===== FILTER PILLS ===== */
+  .travel-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .travel-filter-pill:hover {
+    border-color: var(--pill-color, var(--color-accent));
+    color: var(--pill-color, var(--color-accent));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px -3px var(--pill-color, var(--color-accent));
+  }
+
+  .travel-filter-pill.active {
+    background: var(--color-accent);
+    color: #000;
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 20px -3px var(--color-accent);
+  }
+
+  /* ===== TIMELINE CONTAINER ===== */
+  .travel-timeline-container {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .travel-timeline-container {
+      padding-left: 0;
+    }
+  }
+
+  /* ===== TIMELINE LINE ===== */
+  .travel-timeline-line {
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-border);
+    border-radius: 999px;
+  }
+
+  @media (min-width: 768px) {
+    .travel-timeline-line {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  .travel-timeline-line-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 0;
+    background: linear-gradient(to bottom, var(--color-accent), #8b5cf6, #06b6d4, var(--color-accent));
+    border-radius: 999px;
+    transition: height 0.1s linear;
+    box-shadow: 0 0 15px var(--color-accent), 0 0 30px var(--color-accent);
+  }
+
+  /* ===== YEAR MARKER ===== */
+  .travel-year-marker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    margin-top: 3rem;
+    padding-left: 1rem;
+  }
+
+  .travel-year-marker:first-child {
+    margin-top: 0;
+  }
+
+  @media (min-width: 768px) {
+    .travel-year-marker {
+      justify-content: center;
+      padding-left: 0;
+    }
+  }
+
+  .travel-year-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: var(--color-bg-secondary);
+    border: 2px solid var(--color-accent);
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 0 30px var(--color-accent), 0 4px 20px rgba(0,0,0,0.1);
+    animation: travel-year-glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes travel-year-glow {
+    0% { box-shadow: 0 0 15px var(--color-accent), 0 4px 15px rgba(0,0,0,0.1); }
+    100% { box-shadow: 0 0 35px var(--color-accent), 0 4px 25px rgba(0,0,0,0.15); }
+  }
+
+  .travel-year-icon {
+    font-size: 1.5rem;
+    animation: travel-emoji-bounce-anim 2s ease-in-out infinite;
+  }
+
+  .travel-year-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-tertiary);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .travel-year-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--color-accent), transparent);
+    margin-left: 1rem;
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .travel-year-line {
+      display: none;
+    }
+  }
+
+  /* ===== CARD WRAPPERS ===== */
+  .travel-card-wrapper {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-left: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .travel-card-wrapper {
+      display: flex;
+      align-items: center;
+      padding-left: 0;
+      margin-bottom: 2rem;
+    }
+
+    .travel-card-left {
+      flex-direction: row;
+      padding-right: calc(50% + 2rem);
+    }
+
+    .travel-card-right {
+      flex-direction: row-reverse;
+      padding-left: calc(50% + 2rem);
+    }
+  }
+
+  /* ===== TIMELINE DOT ===== */
+  .travel-dot {
+    position: absolute;
+    left: 0.25rem;
+    top: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    z-index: 5;
+  }
+
+  @media (min-width: 768px) {
+    .travel-dot {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 50%;
+      margin-top: -0.625rem;
+    }
+  }
+
+  .travel-dot-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--card-color);
+    position: relative;
+    box-shadow: 0 0 10px var(--card-glow);
+    transition: transform 0.3s ease;
+  }
+
+  .travel-card-wrapper:hover .travel-dot-inner {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px var(--card-glow);
+  }
+
+  .travel-dot-ping {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--card-color);
+    opacity: 0;
+    animation: travel-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes travel-ping {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* ===== TRIP CARD ===== */
+  .travel-card {
+    width: 100%;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+  }
+
+  .travel-card:hover {
+    border-color: var(--card-color);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+      0 10px 40px -10px var(--card-glow),
+      0 0 0 1px var(--card-color);
+  }
+
+  .travel-card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--card-color), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .travel-card:hover .travel-card-glow {
+    opacity: 1;
+  }
+
+  /* ===== EMOJI BADGE ===== */
+  .travel-card-emoji {
+    position: absolute;
+    top: -0.75rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 2px solid var(--card-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px var(--card-glow);
+    transition: transform 0.3s ease;
+  }
+
+  .travel-card:hover .travel-card-emoji {
+    transform: scale(1.15) rotate(-10deg);
+  }
+
+  .travel-emoji-bounce {
+    display: inline-block;
+    animation: travel-emoji-bounce-anim 2s ease-in-out infinite;
+  }
+
+  @keyframes travel-emoji-bounce-anim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* ===== CARD CONTENT ===== */
+  .travel-card-content {
+    padding-right: 2rem;
+  }
+
+  .travel-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .travel-card-month {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+  }
+
+  .travel-card-mode-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tag-color) 15%, transparent);
+    color: var(--tag-color);
+  }
+
+  .travel-card-destination {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.3;
+    transition: color 0.3s ease;
+  }
+
+  .travel-card:hover .travel-card-destination {
+    color: var(--card-color);
+  }
+
+  /* ===== ANIMATED ROUTE LINE ===== */
+  .travel-card-route {
+    position: relative;
+    height: 3px;
+    margin-top: 0.75rem;
+    background: var(--color-border);
+    border-radius: 999px;
+    overflow: visible;
+  }
+
+  .travel-card-route-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--card-color), transparent);
+    border-radius: 999px;
+    transition: width 0.8s ease;
+  }
+
+  .travel-card:hover .travel-card-route-line {
+    width: 100%;
+  }
+
+  .travel-card-route-dot {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+
+  .travel-card-route-dot-start {
+    left: -2px;
+    background: var(--card-color);
+  }
+
+  .travel-card-route-dot-end {
+    right: -2px;
+    background: var(--color-border);
+    transition: background 0.8s ease;
+  }
+
+  .travel-card:hover .travel-card-route-dot-end {
+    background: var(--card-color);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .travel-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .travel-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (min-width: 768px) {
+    .travel-card-left .travel-card {
+      transform: translateX(-20px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .travel-card-left.is-visible .travel-card {
+      transform: translateX(0);
+    }
+
+    .travel-card-right .travel-card {
+      transform: translateX(20px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .travel-card-right.is-visible .travel-card {
+      transform: translateX(0);
+    }
+  }
+
+  /* ===== END MARKER ===== */
+  .travel-end-marker {
+    display: flex;
+    justify-content: center;
+    padding-left: 0;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .travel-end-marker {
+      padding-left: 0;
+    }
+  }
+
+  .travel-end-badge {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    border: 2px dashed var(--color-accent);
+    background: var(--color-bg-secondary);
+    position: relative;
+    z-index: 5;
+    animation: travel-end-pulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes travel-end-pulse {
+    0% { box-shadow: 0 0 20px transparent; }
+    100% { box-shadow: 0 0 30px var(--color-accent); }
+  }
+
+  /* ===== HIDDEN STATE FOR FILTER ===== */
+  .travel-card-wrapper.travel-hidden {
+    display: none !important;
+  }
+
+  .travel-year-group.travel-year-hidden {
+    display: none !important;
+  }
+</style>
+
+<script>
+  // ===== SCROLL REVEAL =====
+  function initScrollReveal() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    document.querySelectorAll(".travel-reveal").forEach((el) => observer.observe(el));
+
+    return observer;
+  }
+
+  // ===== TIMELINE GLOW LINE SCROLL =====
+  function initTimelineGlow() {
+    const glowLine = document.querySelector(".travel-timeline-line-glow") as HTMLElement;
+    const container = document.querySelector(".travel-timeline-container") as HTMLElement;
+    if (!glowLine || !container) return;
+
+    function updateGlow() {
+      const rect = container.getBoundingClientRect();
+      const containerTop = rect.top;
+      const containerHeight = rect.height;
+      const viewportHeight = window.innerHeight;
+
+      const scrolledPast = Math.max(0, viewportHeight * 0.3 - containerTop);
+      const progress = Math.min(1, Math.max(0, scrolledPast / containerHeight));
+      glowLine.style.height = `${progress * 100}%`;
+      requestAnimationFrame(updateGlow);
+    }
+
+    requestAnimationFrame(updateGlow);
+  }
+
+  // ===== STAT COUNTER ANIMATION =====
+  function initCounters() {
+    const counters = document.querySelectorAll(".travel-stat-number");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const target = parseInt(el.dataset.count || "0");
+            animateCounter(el, target);
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    counters.forEach((c) => observer.observe(c));
+  }
+
+  function animateCounter(el: HTMLElement, target: number) {
+    const duration = 1500;
+    const start = performance.now();
+
+    function update(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target).toString();
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // ===== FILTER PILLS =====
+  function initFilter() {
+    const pills = document.querySelectorAll(".travel-filter-pill");
+    const cards = document.querySelectorAll(".travel-card-wrapper");
+    const yearGroups = document.querySelectorAll(".travel-year-group");
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+
+        const filter = (pill as HTMLElement).dataset.filter;
+
+        cards.forEach((card) => {
+          const mode = (card as HTMLElement).dataset.mode;
+          if (filter === "all" || mode === filter) {
+            card.classList.remove("travel-hidden");
+          } else {
+            card.classList.add("travel-hidden");
+          }
+        });
+
+        // Hide year groups with no visible cards
+        yearGroups.forEach((group) => {
+          const visibleCards = group.querySelectorAll(
+            ".travel-card-wrapper:not(.travel-hidden)"
+          );
+          if (visibleCards.length === 0) {
+            group.classList.add("travel-year-hidden");
+          } else {
+            group.classList.remove("travel-year-hidden");
+          }
+        });
+      });
+    });
+  }
+
+  // ===== INIT ALL =====
+  document.addEventListener("DOMContentLoaded", () => {
+    initScrollReveal();
+    initTimelineGlow();
+    initCounters();
+    initFilter();
+  });
+
+  // Support Astro view transitions
+  document.addEventListener("astro:page-load", () => {
+    initScrollReveal();
+    initTimelineGlow();
+    initCounters();
+    initFilter();
+  });
+</script>

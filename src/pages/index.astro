@@ -32,7 +32,7 @@ const marqueeItems = [
   <section class="py-20 sm:py-28 relative overflow-hidden">
     <!-- Background glow -->
     <div class="pointer-events-none absolute inset-0 -z-10">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-(--color-accent)/5"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[800px] w-[800px]" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); opacity: 0.06;"></div>
     </div>
     <div class="container-custom">
       <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -59,9 +59,9 @@ const marqueeItems = [
         </div>
         <div class="scroll-card group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-8 text-center transition-colors duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10" style="--card-delay: 0.3s">
           <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent)">
-            <Counter client:visible end={15} suffix="K+" />
+            <Counter client:visible end={50} suffix="+" />
           </div>
-          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">KMs Driven</p>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">Successful Road Trips</p>
           <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
         </div>
       </div>
@@ -72,8 +72,8 @@ const marqueeItems = [
   <section class="py-24 sm:py-32 border-t border-(--color-border) relative overflow-hidden">
     <!-- Background -->
     <div class="pointer-events-none absolute inset-0 -z-10">
-      <div class="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-(--color-accent)/4"></div>
-      <div class="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-violet-500/4"></div>
+      <div class="absolute -top-40 -right-40 h-[700px] w-[700px]" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); opacity: 0.04;"></div>
+      <div class="absolute -bottom-40 -left-40 h-[600px] w-[600px]" style="background: radial-gradient(circle, rgb(139, 92, 246) 0%, transparent 70%); opacity: 0.04;"></div>
     </div>
     <div class="container-custom">
       <div class="grid gap-5 lg:grid-cols-3 hover-grid">
@@ -183,10 +183,29 @@ const marqueeItems = [
 
   <!-- Gallery Preview -->
 railway-verify=95a32a80457e7a7ce84074c81d3d0ce6201e7a08c5ff05dd60c66f282b59a8ba  <section class="py-24 sm:py-32 border-t border-(--color-border) relative overflow-hidden" id="gallery-section">
-    <!-- Subtle gradient background -->
+    <!-- Gallery background with subtle photo mosaic -->
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-(--color-accent)/5 via-transparent to-violet-500/5"></div>
-      <div class="absolute inset-0 bg-(--color-bg)/60"></div>
+      <div class="absolute inset-0 grid grid-cols-6 grid-rows-3 gap-1 opacity-[0.07]">
+        <img src="/gallery/1773755714311-221ad0bb.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714259-979243f0.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714200-55d59546.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714205-caa8eb23.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714249-772447c3.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714268-3f18d98f.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714253-15c560da.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714274-e4226b20.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714236-d7e3a3d7.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714208-cc51b44a.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714211-fa7dbca1.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714224-f8d8303e.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714229-db634d8b.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714257-acc08333.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714271-45e634e3.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714278-a7b795f2.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714284-b5966a28.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+        <img src="/gallery/1773755714288-ade5d13e.jpeg" class="h-full w-full object-cover" loading="lazy" alt="" />
+      </div>
+      <div class="absolute inset-0 bg-(--color-bg)/40"></div>
     </div>
 
     <div class="container-custom relative z-10">
@@ -323,37 +342,46 @@ railway-verify=95a32a80457e7a7ce84074c81d3d0ce6201e7a08c5ff05dd60c66f282b59a8ba 
         title="Services"
         subtitle="I blend engineering and creativity to deliver exceptional digital experiences."
       />
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-4 sm:grid-cols-2">
         {
           SERVICES.map((service, i) => (
             <div
-              class:list={[
-                "scroll-card group rounded-2xl border border-(--color-border) bg-(--color-bg) p-6 transition-colors duration-500 hover:border-(--color-accent)/40 hover:shadow-lg hover:shadow-(--color-accent)/5",
-                i === 0 && "sm:col-span-2 lg:col-span-2",
-                i === 3 && "sm:col-span-2 lg:col-span-2",
-              ]}
+              class="scroll-card group relative rounded-2xl border border-(--color-border) bg-(--color-bg) overflow-hidden transition-all duration-500 hover:border-(--color-accent)/40 hover:shadow-lg hover:shadow-(--color-accent)/5"
               style={`--card-delay: ${i * 0.1}s`}
             >
-              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-(--color-accent)/10 text-(--color-accent) transition-colors group-hover:bg-(--color-accent) group-hover:text-(--color-bg)">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  {service.icon === "code" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  )}
-                  {service.icon === "video" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  )}
-                  {service.icon === "camera" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                  )}
-                  {service.icon === "pen-tool" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                  )}
-                </svg>
+              <!-- Accent top bar -->
+              <div class="h-[2px] w-full bg-gradient-to-r from-(--color-accent)/60 via-(--color-accent)/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+              <div class="p-6">
+                <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-(--color-accent) transition-all duration-500 group-hover:bg-(--color-accent) group-hover:text-(--color-bg) group-hover:scale-110">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    {service.icon === "code" && (
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    )}
+                    {service.icon === "video" && (
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    )}
+                    {service.icon === "camera" && (
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    )}
+                    {service.icon === "pen-tool" && (
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    )}
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg font-semibold">{service.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">
+                  {service.description}
+                </p>
+                <!-- Feature tags -->
+                <div class="mt-4 flex flex-wrap gap-2">
+                  {service.features.map((f) => (
+                    <span class="rounded-full border border-(--color-border) px-2.5 py-0.5 text-[11px] text-(--color-text-secondary) transition-colors duration-300 group-hover:border-(--color-accent)/30 group-hover:text-(--color-accent)">
+                      {f}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <h3 class="font-display text-lg font-semibold">{service.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">
-                {service.description}
-              </p>
             </div>
           ))
         }
@@ -405,8 +433,8 @@ railway-verify=95a32a80457e7a7ce84074c81d3d0ce6201e7a08c5ff05dd60c66f282b59a8ba 
   <section class="border-t border-(--color-border)">
     <div class="container-custom py-24 sm:py-32">
       <div class="scroll-card relative overflow-hidden rounded-3xl bg-(--color-bg-secondary) border border-(--color-border) p-12 sm:p-16 text-center" style="--card-delay: 0s">
-        <div class="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-(--color-accent)/8"></div>
-        <div class="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-cyan-500/8"></div>
+        <div class="pointer-events-none absolute -top-20 -right-20 h-80 w-80" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); opacity: 0.08;"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 h-80 w-80" style="background: radial-gradient(circle, rgb(6, 182, 212) 0%, transparent 70%); opacity: 0.08;"></div>
         <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-4">Let's Collaborate</p>
         <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           Got a project in mind?
