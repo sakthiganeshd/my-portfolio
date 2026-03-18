@@ -25,6 +25,11 @@ export const SOCIAL_LINKS = [
     href: "https://www.youtube.com/@sakthi_ganesh_d",
     icon: "youtube",
   },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sakthi_ganesh_d/",
+    icon: "instagram",
+  },
 ] as const;
 
 export const SERVICES = [
