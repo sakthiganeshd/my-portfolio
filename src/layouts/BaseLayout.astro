@@ -72,11 +72,38 @@ const pageTitle = title === SITE.title ? `${SITE.name} — ${title}` : `${title}
   <body
     class="grain min-h-screen bg-(--color-bg) text-(--color-text) transition-colors duration-300"
   >
+    <!-- Global background effects -->
+    <div class="site-bg-mesh" aria-hidden="true">
+      <div class="site-bg-orb site-bg-orb--1"></div>
+      <div class="site-bg-orb site-bg-orb--2"></div>
+      <div class="site-bg-orb site-bg-orb--3"></div>
+      <div class="site-bg-orb site-bg-orb--4"></div>
+    </div>
+    <div class="site-bg-grid" aria-hidden="true"></div>
+    <div class="site-bg-spotlight" aria-hidden="true"></div>
+
     <Header />
     <main>
       <slot />
     </main>
     <Footer />
+
+    <!-- Spotlight follows mouse (rAF-throttled) -->
+    <script>
+      const spotlight = document.querySelector('.site-bg-spotlight') as HTMLElement;
+      if (spotlight) {
+        let ticking = false;
+        document.addEventListener('mousemove', (e) => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+              spotlight.style.transform = `translate(${e.clientX - 400}px, ${e.clientY - 400}px)`;
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+      }
+    </script>
 
     <!-- Lightweight page view tracker -->
     <script>
