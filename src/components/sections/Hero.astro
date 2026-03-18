@@ -5,11 +5,10 @@ import { SITE } from "../../lib/constants";
 ---
 
 <section class="relative min-h-[90vh] flex items-center overflow-hidden">
-  <!-- Animated gradient orbs -->
+  <!-- Subtle gradient background -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-(--color-accent)/20 blur-[100px] animate-float"></div>
-    <div class="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/15 blur-[100px] animate-float" style="animation-delay: -3s;"></div>
-    <div class="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/10 blur-[100px] animate-float" style="animation-delay: -5s;"></div>
+    <div class="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-(--color-accent)/8"></div>
+    <div class="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/6"></div>
   </div>
 
   <!-- Dot grid pattern -->
@@ -19,7 +18,7 @@ import { SITE } from "../../lib/constants";
     <div class="max-w-4xl">
       <!-- Terminal-style badge -->
       <div
-        class="mb-8 inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-bg-secondary)/80 backdrop-blur-sm px-4 py-1.5 text-sm font-mono"
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-bg-secondary)/90 px-4 py-1.5 text-sm font-mono"
       >
         <span class="relative flex h-2 w-2">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-75"></span>

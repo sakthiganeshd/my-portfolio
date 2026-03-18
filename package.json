@@ -25,6 +25,7 @@
     "react-dom": "^19.2.4",
     "tailwindcss": "^4.2.1"
   },
-  "devDependencies": {}
-
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
 }
