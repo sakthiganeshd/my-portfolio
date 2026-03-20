@@ -30,45 +30,45 @@ const skills = [
 const solutions = [
   {
     icon: "📦",
-    title: "Inventory & Order Optimization",
-    description: "Improving supply chain efficiency by enforcing smarter order controls like minimum order quantities.",
-    backDetail: "Built custom MOQ enforcement logic that validates orders at entry, preventing costly fulfillment errors and reducing return rates.",
-    tags: ["AL", "Business Central", "Supply Chain"],
+    title: "Making Complex Workflows Simple",
+    description: "Turning tangled supply chain logic into clean, reliable systems that just work.",
+    backDetail: "Built order validation logic that catches errors at entry - enforcing business rules automatically so teams stop firefighting and start shipping.",
+    tags: ["Supply Chain", "ERP", "Business Logic"],
   },
   {
     icon: "🧾",
-    title: "Traceability & Compliance",
-    description: "Ensuring product traceability and regulatory readiness through lot tracking and structured systems.",
-    backDetail: "Designed end-to-end lot tracking from procurement to shipment, enabling instant recall capability and audit readiness.",
-    tags: ["Lot Tracking", "Food Safety", "Compliance"],
+    title: "Data You Can Trust",
+    description: "Designing traceability systems where every item has a clear, auditable trail.",
+    backDetail: "End-to-end lot tracking from procurement to delivery - built so recalls take minutes, not days, and audits are never a fire drill.",
+    tags: ["Traceability", "Compliance", "Audit Trail"],
   },
   {
     icon: "📊",
-    title: "Operational Visibility",
-    description: "Building tools that improve clarity and decision-making in trading workflows.",
-    backDetail: "Created dashboards and reporting extensions that give stakeholders real-time visibility into trading operations and margins.",
+    title: "Visibility Into Operations",
+    description: "Building dashboards and reports that surface what actually matters to decision-makers.",
+    backDetail: "Real-time reporting extensions that give teams a live view of margins, stock, and performance - no more digging through spreadsheets.",
     tags: ["Reporting", "Dashboards", "Analytics"],
   },
   {
     icon: "💰",
-    title: "Pricing & Revenue Optimization",
-    description: "Designing flexible pricing systems that adapt to different business scenarios and margins.",
-    backDetail: "Engineered multi-tier pricing logic supporting volume discounts, customer-specific rates, and dynamic margin calculations.",
+    title: "Pricing That Works at Scale",
+    description: "Flexible pricing engines that adapt to customers, volumes, and market conditions.",
+    backDetail: "Multi-tier pricing logic with volume discounts, customer-specific rates, and dynamic margin rules - all configurable without code changes.",
     tags: ["Pricing Engine", "Revenue", "Margins"],
   },
   {
     icon: "⚙️",
-    title: "Process Automation",
-    description: "Reducing manual work by automating complex workflows like packaging and operations.",
-    backDetail: "Automated packaging workflows that cut manual processing time by 60%, with rule-based configurations for different product lines.",
-    tags: ["Automation", "Workflows", "Low-Code"],
+    title: "Automation Over Repetition",
+    description: "Replacing manual, error-prone steps with smart automated workflows.",
+    backDetail: "Automated packaging and ops workflows that cut manual processing time significantly - rule-based, auditable, and built to handle exceptions.",
+    tags: ["Automation", "Workflows", "Efficiency"],
   },
   {
     icon: "🔄",
-    title: "Data & Profile Management",
-    description: "Creating structured data systems for better consistency and reliability across operations.",
-    backDetail: "Built centralized profile management systems ensuring data consistency across modules, reducing duplicate entries and sync issues.",
-    tags: ["Data Quality", "Integration", "Master Data"],
+    title: "Systems That Talk to Each Other",
+    description: "Clean integrations and data models that keep everything consistent across the stack.",
+    backDetail: "Centralized profile and master data management that eliminates duplicate records and keeps every module in sync - less noise, more signal.",
+    tags: ["Integration", "Data Quality", "Master Data"],
   },
 ];
 
@@ -83,10 +83,10 @@ const exploring = [
   <section class="relative py-24 sm:py-32 overflow-hidden">
     <!-- Animated background orbs -->
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div class="absolute -top-40 right-1/4 h-[500px] w-[500px] rounded-full bg-(--color-accent)/15 "></div>
-      <div class="absolute top-1/3 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 " style="animation-delay: -4s;"></div>
-      <div class="absolute bottom-1/4 right-0 h-[350px] w-[350px] rounded-full bg-violet-500/10 " style="animation-delay: -7s;"></div>
-      <div class="absolute -bottom-20 left-1/3 h-[300px] w-[300px] rounded-full bg-amber-500/8 " style="animation-delay: -2s;"></div>
+      <div class="absolute -top-40 right-1/4 h-[500px] w-[500px] rounded-full bg-(--color-accent)/15 blur-3xl about-glow-pulse"></div>
+      <div class="absolute top-1/3 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-3xl" style="animation-delay: -4s;"></div>
+      <div class="absolute bottom-1/4 right-0 h-[350px] w-[350px] rounded-full bg-violet-500/10 blur-3xl" style="animation-delay: -7s;"></div>
+      <div class="absolute -bottom-20 left-1/3 h-[300px] w-[300px] rounded-full bg-amber-500/8 blur-3xl" style="animation-delay: -2s;"></div>
     </div>
 
     <!-- Dot grid -->
@@ -95,7 +95,7 @@ const exploring = [
     <div class="container-custom">
       <!-- Header -->
       <div class="mx-auto max-w-3xl text-center mb-20">
-        <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-3">About</p>
+        <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-3 about-accent-shimmer">About</p>
         <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
           Products over features,<br />
           <span class="italic font-normal text-(--color-text-secondary)">impact over output.</span>
@@ -107,68 +107,59 @@ const exploring = [
         <!-- Profile Card - spans 2 cols -->
         <div class="sm:col-span-2 flip-card scroll-card" style="--card-delay: 0s">
           <div class="flip-card-inner">
-            <div class="flip-card-front rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-8">
+            <div class="flip-card-front rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-8 flex flex-col">
               <div class="h-20 w-20 overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-bg) mb-4">
-                <div class="flex h-full w-full items-center justify-center text-3xl">🧑‍💻</div>
+                <div class="flex h-full w-full items-center justify-center text-3xl about-float">🧑‍💻</div>
               </div>
               <h2 class="font-display text-2xl font-bold">{SITE.name}</h2>
               <p class="mt-1 text-(--color-text-secondary) text-sm">Product Builder &middot; ERP Developer &middot; Visual Creator</p>
               <p class="mt-1 text-xs font-mono text-(--color-text-secondary)">📍 Bangalore, India</p>
               <p class="mt-6 text-(--color-text-secondary) leading-relaxed">
-                Product-focused developer with a background in <span class="text-(--color-text) font-medium">Electrical & Electronics Engineering</span>.
-                I build scalable ERP solutions using a <span class="text-(--color-text) font-medium">low-code + AI</span> approach.
+                Engineer by training, builder by choice. I combine technology and creativity to solve real problems and tell stories worth watching.
               </p>
             </div>
             <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-8 flex flex-col justify-center">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">The Full Picture</p>
-              <p class="text-sm text-(--color-text-secondary) leading-relaxed mb-3">
-                I build <span class="text-(--color-text) font-semibold">complete products</span> — from understanding the business problem to shipping the solution.
-              </p>
-              <p class="text-sm text-(--color-text-secondary) leading-relaxed mb-3">
-                Currently at <span class="text-(--color-text) font-semibold">Aptean</span>, building ERP extensions for food & beverage industries using AL, Business Central, and low-code platforms.
-              </p>
-              <p class="text-sm text-(--color-text-secondary) leading-relaxed">
-                Outside work — I create <span class="text-(--color-text) font-semibold">visual content</span>, ride motorcycles, and explore how systems work at scale.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3+ Years -->
-        <div class="flip-card scroll-card" style="--card-delay: 0.1s">
-          <div class="flip-card-inner">
-            <div class="flip-card-front rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-6 flex flex-col items-center justify-center text-center">
-              <span class="font-display text-4xl font-bold text-(--color-accent)">3+</span>
-              <span class="mt-1 text-xs font-mono text-(--color-text-secondary) uppercase tracking-wider">Years Building</span>
-            </div>
-            <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-5 flex flex-col justify-center">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">Journey</p>
-              <div class="space-y-2 text-xs text-(--color-text-secondary)">
-                <p><span class="text-(--color-accent) font-bold">2022</span> — Started as a developer</p>
-                <p><span class="text-(--color-accent) font-bold">2023</span> — First solo product shipped</p>
-                <p><span class="text-(--color-accent) font-bold">2024</span> — Leading feature development</p>
-                <p><span class="text-(--color-accent) font-bold">2025</span> — Full-stack + AI exploration</p>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">Beyond the Screen</p>
+              <div class="space-y-2 text-sm text-(--color-text-secondary)">
+                <p>🏍️ Motorcycle rider across South India - 46+ trips and counting</p>
+                <p>📸 Travel photographer chasing light, roads, and rare moments</p>
+                <p>🎬 Cinematic filmmaker - short films, reels, travel edits</p>
+                <p>📈 Curious about markets, geopolitics, and how systems scale</p>
+                <p>🌿 Believer that the best ideas come on long rides</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 6+ Products -->
-        <div class="flip-card scroll-card" style="--card-delay: 0.15s">
+        <!-- Professional Snapshot - spans 2 cols -->
+        <div class="sm:col-span-2 lg:col-span-2 flip-card scroll-card" style="--card-delay: 0.1s">
           <div class="flip-card-inner">
-            <div class="flip-card-front rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-6 flex flex-col items-center justify-center text-center">
-              <span class="font-display text-4xl font-bold text-(--color-accent)">6+</span>
-              <span class="mt-1 text-xs font-mono text-(--color-text-secondary) uppercase tracking-wider">Products Shipped</span>
+            <div class="flip-card-front rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-6 flex flex-col">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">Professional Snapshot</p>
+              <h3 class="font-display text-2xl font-bold tracking-tight">Product-minded ERP Engineer</h3>
+              <p class="mt-3 text-sm leading-relaxed text-(--color-text-secondary)">
+                I build Business Central ERP solutions end-to-end - from understanding the workflow problem to shipping the working fix using AL, low-code, and AI.
+              </p>
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="rounded-xl border border-(--color-border) bg-(--color-bg)/40 p-4 text-center">
+                  <p class="font-display text-3xl font-bold text-(--color-accent)">3+</p>
+                  <p class="text-[10px] font-mono uppercase tracking-wider text-(--color-text-secondary)">Years Developing</p>
+                </div>
+                <div class="rounded-xl border border-(--color-border) bg-(--color-bg)/40 p-4 text-center">
+                  <p class="font-display text-3xl font-bold text-(--color-accent)">Code + Create</p>
+                  <p class="text-[10px] font-mono uppercase tracking-wider text-(--color-text-secondary)">Dual Domain Builder</p>
+                </div>
+              </div>
             </div>
-            <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-5 flex flex-col justify-center">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">Products</p>
-              <div class="space-y-1.5 text-xs text-(--color-text-secondary)">
-                <p>📦 MOQ Engine</p>
-                <p>🧾 Lot Tracking System</p>
-                <p>📊 Trade Visibility Tools</p>
-                <p>💰 Pricing Logic Module</p>
-                <p>⚙️ Auto Packaging</p>
-                <p>🔄 Profile Manager</p>
+            <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-5">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">How I Work</p>
+              <div class="space-y-2 text-xs text-(--color-text-secondary)">
+                <p>🎯 Impact over output - business outcomes first, not tasks</p>
+                <p>⚡ AI + low-code mindset to move faster without cutting corners</p>
+                <p>🤝 Full ownership from scoping to delivery, no hand-holding needed</p>
+                <p>🧩 Domain depth in supply chain, inventory, pricing, traceability, and reporting</p>
+                <p>🌍 Clear communication built for async and global team collaboration</p>
+                <p class="italic text-(--color-text)">Evolving from developer into a product-driven creator.</p>
               </div>
             </div>
           </div>
@@ -238,7 +229,7 @@ const exploring = [
               <span class="text-3xl">🚗</span>
               <div>
                 <span class="font-display text-2xl font-bold">15K+</span>
-                <p class="text-xs font-mono text-(--color-text-secondary)">km driven across TN, KL & KA</p>
+                <p class="text-xs font-mono text-(--color-text-secondary)">km by car</p>
               </div>
             </div>
             <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-5 flex flex-col justify-center">
@@ -257,8 +248,8 @@ const exploring = [
       <!-- What I Build - Visual Cards -->
       <div class="mb-16">
         <div class="mb-10">
-          <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-2">What I Build</p>
-          <h2 class="font-display text-2xl font-bold sm:text-3xl">Real problems. Real solutions.</h2>
+          <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-2">How I Think</p>
+          <h2 class="font-display text-2xl font-bold sm:text-3xl">Problems I solve. At their core.</h2>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 hover-grid">
           {solutions.map((sol, i) => (
@@ -485,8 +476,8 @@ const exploring = [
         <Button href="/contact" size="lg">
           Let's Talk
         </Button>
-        <Button href="/projects" variant="outline" size="lg">
-          See My Work
+        <Button href="/gallery" variant="outline" size="lg">
+          View Gallery
         </Button>
       </div>
     </div>

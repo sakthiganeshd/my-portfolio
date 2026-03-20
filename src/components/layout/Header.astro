@@ -20,7 +20,7 @@ const currentPath = Astro.url.pathname;
             href={link.href}
             class:list={[
               "rounded-xl px-3 py-1.5 text-sm font-medium transition-all duration-200",
-              currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href))
+              currentPath === link.href || currentPath.startsWith(link.href)
                 ? "bg-(--color-accent) text-(--color-bg)"
                 : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
             ]}

@@ -11,9 +11,8 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Gallery", href: "/gallery" },
   { label: "Travel", href: "/travel" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
@@ -37,7 +36,7 @@ export const SERVICES = [
   {
     title: "Content Creation",
     description:
-      "End-to-end content — scriptwriting, shooting, editing, and delivery. YouTube videos, reels, vlogs, and social media content tailored to your brand.",
+      "End-to-end content - scriptwriting, shooting, editing, and delivery. YouTube videos, reels, vlogs, and social media content tailored to your brand.",
     icon: "video",
     features: ["YouTube & Reels", "Social Media", "Script to Screen"],
   },
