@@ -11,19 +11,36 @@ import { SERVICES } from "../lib/constants";
       <SectionHeading
         label="Services"
         title="What I Can Do For You"
-        subtitle="From content creation to professional photoshoots — I bring both technical precision and creative vision."
+        subtitle="From content creation to professional photoshoots. I bring both technical precision and creative vision."
       />
 
       <!-- Services Grid -->
-      <div class="grid gap-6 sm:grid-cols-2">
+      <div class="bento-grid">
         {
-          SERVICES.map((service) => (
-            <div class="group relative rounded-2xl border border-(--color-border) bg-(--color-bg) overflow-hidden transition-all duration-500 hover:border-(--color-accent)/40 hover:shadow-xl hover:shadow-(--color-accent)/5">
-              <!-- Accent top bar -->
-              <div class="h-[2px] w-full bg-gradient-to-r from-(--color-accent)/60 via-(--color-accent)/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          SERVICES.map((service, i) => (
+            <div
+              class={`bento-card group ${i === 0 ? 'bento-card--wide' : ''}`}
+              style={`--card-index: ${i}`}
+            >
+              <div class="bento-card__border" aria-hidden="true"></div>
+              <div class="bento-card__glow" aria-hidden="true"></div>
 
-              <div class="p-8">
-                <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-(--color-accent) transition-all duration-500 group-hover:bg-(--color-accent) group-hover:text-(--color-bg) group-hover:scale-110">
+              <div class="bento-card__pattern" aria-hidden="true">
+                {service.icon === "video" && (
+                  <svg class="bento-card__bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+                    <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                )}
+                {service.icon === "camera" && (
+                  <svg class="bento-card__bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+                    <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                )}
+              </div>
+
+              <div class="bento-card__content">
+                <div class="bento-card__icon">
                   <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     {service.icon === "video" && (
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -33,17 +50,17 @@ import { SERVICES } from "../lib/constants";
                     )}
                   </svg>
                 </div>
-                <h3 class="font-display text-xl font-semibold">{service.title}</h3>
-                <p class="mt-3 leading-relaxed text-(--color-text-secondary)">
-                  {service.description}
-                </p>
-                <!-- Feature tags -->
-                <div class="mt-5 flex flex-wrap gap-2">
+                <h3 class="bento-card__title">{service.title}</h3>
+                <p class="bento-card__desc">{service.description}</p>
+                <div class="bento-card__tags">
                   {service.features.map((f) => (
-                    <span class="rounded-full border border-(--color-border) px-3 py-1 text-xs text-(--color-text-secondary) transition-colors duration-300 group-hover:border-(--color-accent)/30 group-hover:text-(--color-accent)">
-                      {f}
-                    </span>
+                    <span class="bento-tag">{f}</span>
                   ))}
+                </div>
+                <div class="bento-card__arrow">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -93,4 +110,17 @@ import { SERVICES } from "../lib/constants";
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll(".bento-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const glow = card.querySelector(".bento-card__glow");
+        if (glow) {
+          glow.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+          glow.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
+        }
+      });
+    });
+  </script>
 </BaseLayout>

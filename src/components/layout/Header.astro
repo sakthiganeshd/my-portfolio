@@ -1,12 +1,16 @@
 ---
 import { NAV_LINKS, SITE } from "../../lib/constants";
 import ThemeToggle from "../ui/ThemeToggle.astro";
+import SoundToggle from "../ui/SoundToggle.astro";
 
 const currentPath = Astro.url.pathname;
 ---
 
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-(--color-accent) focus:text-(--color-bg) focus:px-4 focus:py-2 focus:text-sm focus:font-medium">
+  Skip to content
+</a>
 <header class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
-  <nav class="glass rounded-2xl px-2 py-2 flex items-center gap-1 max-w-fit">
+  <nav class="glass rounded-2xl px-2 py-2 flex items-center gap-1 max-w-fit" aria-label="Main navigation">
     <!-- Logo -->
     <a href="/" class="font-display text-base font-bold tracking-tight px-3 py-1.5 rounded-xl hover:bg-(--color-bg-secondary) transition-colors">
       {SITE.name}<span class="text-(--color-accent)">.</span>
@@ -15,23 +19,28 @@ const currentPath = Astro.url.pathname;
     <!-- Desktop Nav -->
     <div class="hidden lg:flex items-center gap-0.5 ml-1">
       {
-        NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              "rounded-xl px-3 py-1.5 text-sm font-medium transition-all duration-200",
-              currentPath === link.href || currentPath.startsWith(link.href)
-                ? "bg-(--color-accent) text-(--color-bg)"
-                : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
-            ]}
-          >
-            {link.label}
-          </a>
-        ))
+        NAV_LINKS.filter((l) => l.href !== "/").map((link) => {
+          const isActive = currentPath === link.href || currentPath.startsWith(link.href + "/");
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                "rounded-xl px-3 py-1.5 text-sm font-medium transition-all duration-200",
+                isActive
+                  ? "bg-(--color-accent) text-(--color-bg)"
+                  : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
+              ]}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })
       }
     </div>
 
     <div class="flex items-center gap-1 ml-1">
+      <SoundToggle />
       <ThemeToggle />
       <!-- Mobile Menu Button -->
       <button
@@ -60,21 +69,25 @@ const currentPath = Astro.url.pathname;
   <div class="absolute right-4 top-20 w-64 glass rounded-2xl p-3">
     <ul class="space-y-1">
       {
-        NAV_LINKS.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class:list={[
-                "block rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200",
-                currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href))
-                  ? "bg-(--color-accent) text-(--color-bg)"
-                  : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
-              ]}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
+        NAV_LINKS.map((link) => {
+          const isActive = currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href + "/"));
+          return (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "mobile-nav-link block rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200",
+                  isActive
+                    ? "bg-(--color-accent) text-(--color-bg)"
+                    : "text-(--color-text-secondary) hover:text-(--color-text) hover:bg-(--color-bg-secondary)",
+                ]}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </div>
@@ -101,4 +114,16 @@ const currentPath = Astro.url.pathname;
 
   btn?.addEventListener("click", toggleMenu);
   overlay?.addEventListener("click", toggleMenu);
+
+  // Close mobile menu on link click
+  menu?.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!menu.classList.contains("hidden")) toggleMenu();
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu?.classList.contains("hidden")) toggleMenu();
+  });
 </script>

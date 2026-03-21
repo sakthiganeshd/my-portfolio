@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface FadeInProps {
@@ -8,12 +7,12 @@ interface FadeInProps {
   className?: string;
 }
 
-const directionOffset = {
-  up: { y: 24 },
-  down: { y: -24 },
-  left: { x: 24 },
-  right: { x: -24 },
-  none: {},
+const directionVar: Record<string, string> = {
+  up: "translateY(24px)",
+  down: "translateY(-24px)",
+  left: "translateX(24px)",
+  right: "translateX(-24px)",
+  none: "none",
 };
 
 export default function FadeIn({
@@ -23,14 +22,14 @@ export default function FadeIn({
   className = "",
 }: FadeInProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, ...directionOffset[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
-      className={className}
+    <div
+      className={`fade-in-view ${className}`}
+      style={{
+        "--fade-delay": `${delay}s`,
+        "--fade-from": directionVar[direction],
+      } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

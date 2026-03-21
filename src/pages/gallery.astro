@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 
 // Build-time: grab all gallery images via glob (no runtime fs needed)
-const galleryGlob = import.meta.glob<{ default: ImageMetadata }>(
+const galleryGlob = (import.meta as any).glob(
   "/public/gallery/*.{jpeg,jpg,png,webp,avif,gif}",
   { eager: true }
-);
+) as Record<string, { default: ImageMetadata }>;
 const galleryFiles = Object.keys(galleryGlob)
   .map((path) => path.replace("/public/gallery/", ""))
   .sort((a, b) => b.localeCompare(a));
@@ -15,15 +15,15 @@ const galleryFiles = Object.keys(galleryGlob)
 <BaseLayout title="Gallery" description="Photography and visual stories">
   <section class="py-24 sm:py-32 relative overflow-hidden">
     <!-- Background glow -->
-    <div class="pointer-events-none absolute inset-0 -z-10">
-      <div class="absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-(--color-accent)/5 "></div>
-      <div class="absolute -bottom-40 left-0 h-[400px] w-[400px] rounded-full bg-cyan-500/5 "></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-(--color-accent)/10 blur-3xl"></div>
+      <div class="absolute -bottom-40 left-0 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-3xl"></div>
     </div>
     <div class="container-custom">
       <SectionHeading
         label="Visual Stories"
         title="Gallery"
-        subtitle="Moments captured through my lens — travel, rides, and everyday beauty."
+        subtitle="Moments captured through my lens. Travel, rides, and everyday beauty."
       />
 
       {galleryFiles.length > 0 ? (
@@ -66,37 +66,84 @@ const galleryFiles = Object.keys(galleryGlob)
   </section>
 
   <!-- Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm cursor-pointer">
-    <button id="lightbox-close" class="absolute top-6 right-6 h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition z-10">
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm" role="dialog" aria-label="Image lightbox" aria-modal="true">
+    <button id="lightbox-prev" class="absolute left-4 sm:left-6 h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition z-10" aria-label="Previous image">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+    <button id="lightbox-close" class="absolute top-6 right-6 h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition z-10" aria-label="Close lightbox">
       <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
     </button>
-    <img id="lightbox-img" class="max-h-[90vh] max-w-[90vw] rounded-xl object-contain" />
+    <button id="lightbox-next" class="absolute right-4 sm:right-6 h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition z-10" aria-label="Next image">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <img id="lightbox-img" class="max-h-[90vh] max-w-[90vw] rounded-xl object-contain" alt="" />
   </div>
 </BaseLayout>
 
 <script>
-  const items = document.querySelectorAll(".gallery-item");
+  import { playShutter, playSwipe } from '../lib/sound-engine';
+
+  const items = Array.from(document.querySelectorAll(".gallery-item"));
   const lightbox = document.getElementById("lightbox") as HTMLDivElement;
   const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement;
   const lightboxClose = document.getElementById("lightbox-close") as HTMLButtonElement;
+  const lightboxPrev = document.getElementById("lightbox-prev") as HTMLButtonElement;
+  const lightboxNext = document.getElementById("lightbox-next") as HTMLButtonElement;
 
-  items.forEach((item) => {
-    item.addEventListener("click", () => {
-      const img = item.querySelector("img") as HTMLImageElement;
-      if (img) {
-        lightboxImg.src = img.src;
-        lightbox.classList.remove("hidden");
-        lightbox.classList.add("flex");
+  let currentIndex = -1;
+  let previousFocus: HTMLElement | null = null;
+
+  function showImage(index: number) {
+    const clamped = ((index % items.length) + items.length) % items.length;
+    currentIndex = clamped;
+    const img = items[clamped].querySelector("img") as HTMLImageElement;
+    if (img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+    }
+  }
+
+  function openLightbox(index: number) {
+    previousFocus = document.activeElement as HTMLElement;
+    showImage(index);
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    lightboxClose.focus();
+    playShutter(); // Camera shutter on lightbox open
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+    currentIndex = -1;
+    previousFocus?.focus();
+    playSwipe(); // Swipe sound on close
+  }
+
+  items.forEach((item, i) => {
+    item.setAttribute("tabindex", "0");
+    item.setAttribute("role", "button");
+    item.setAttribute("aria-label", `View photo ${i + 1}`);
+    item.addEventListener("click", () => openLightbox(i));
+    item.addEventListener("keydown", (e) => {
+      if ((e as KeyboardEvent).key === "Enter" || (e as KeyboardEvent).key === " ") {
+        e.preventDefault();
+        openLightbox(i);
       }
     });
   });
 
-  const closeLightbox = () => {
-    lightbox.classList.add("hidden");
-    lightbox.classList.remove("flex");
-  };
-
   lightboxClose.addEventListener("click", (e) => { e.stopPropagation(); closeLightbox(); });
-  lightbox.addEventListener("click", closeLightbox);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  lightboxPrev.addEventListener("click", (e) => { e.stopPropagation(); showImage(currentIndex - 1); playSwipe(); });
+  lightboxNext.addEventListener("click", (e) => { e.stopPropagation(); showImage(currentIndex + 1); playSwipe(); });
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    switch (e.key) {
+      case "Escape": closeLightbox(); break;
+      case "ArrowLeft": showImage(currentIndex - 1); playSwipe(); break;
+      case "ArrowRight": showImage(currentIndex + 1); playSwipe(); break;
+    }
+  });
 </script>

@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
-import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
 import Marquee from "../components/ui/Marquee.astro";
 import Counter from "../components/ui/Counter.tsx";
@@ -36,6 +35,18 @@ const marqueeItems = [
     <div class="intro-grid" aria-hidden="true"></div>
     <div class="intro-frame" aria-hidden="true"></div>
     <button id="intro-skip" type="button" class="intro-skip">Skip</button>
+
+    <!-- Gate: Click/Tap to begin (unlocks audio) -->
+    <div class="intro-gate" id="intro-gate">
+      <div class="gate-content">
+        <p class="gate-name">&lt;<span class="gate-slash">/</span>&gt;</p>
+        <button id="intro-start" type="button" class="gate-btn">
+          <span class="gate-btn-ring"></span>
+          <svg class="gate-btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <p class="gate-hint">[ click to compile ]</p>
+      </div>
+    </div>
 
     <!-- Act 1-3: Flash phrases -->
     <div class="intro-stage" id="intro-stage">
@@ -75,9 +86,9 @@ const marqueeItems = [
       <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
         <div class="scroll-card group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-8 text-center transition-colors duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10" style="--card-delay: 0s">
           <div class="font-display text-5xl font-bold sm:text-6xl text-(--color-accent)">
-            <Counter client:visible end={6} suffix="+" />
+            <Counter client:visible end={10} suffix="+" />
           </div>
-          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">Products Built</p>
+          <p class="mt-3 text-sm font-mono text-(--color-text-secondary) uppercase tracking-wider">Projects Shipped</p>
           <div class="mt-3 mx-auto h-0.5 w-8 rounded-full bg-(--color-accent)/30 transition-all duration-500 group-hover:w-16 group-hover:bg-(--color-accent)"></div>
         </div>
         <div class="scroll-card group rounded-2xl border border-(--color-border) bg-(--color-bg-secondary)/80 p-8 text-center transition-colors duration-500 hover:border-(--color-accent)/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-(--color-accent)/10" style="--card-delay: 0.1s">
@@ -124,12 +135,12 @@ const marqueeItems = [
                 <span class="italic font-normal text-(--color-text-secondary)">impact over output.</span>
               </h2>
               <p class="text-(--color-text-secondary) leading-relaxed max-w-2xl mb-4">
-                I'm <span class="text-(--color-text) font-semibold">Sakthi Ganesh D</span> — a product-focused developer at
+                I'm <span class="text-(--color-text) font-semibold">Sakthi Ganesh D</span>, a product-focused developer at
                 <span class="text-(--color-text) font-semibold">Aptean</span>, building scalable ERP solutions with
                 <span class="text-(--color-text) font-semibold">AL, Business Central, and low-code + AI</span>.
               </p>
               <p class="text-(--color-text-secondary) leading-relaxed max-w-2xl mb-8">
-                Outside code — I create visual content, ride motorcycles across South India, and explore how systems work at scale.
+                Outside code, I create visual content, ride motorcycles across South India, and explore how systems work at scale.
               </p>
               <a href="/about" class="inline-flex items-center gap-2 font-medium text-(--color-accent) hover:underline underline-offset-4 transition-all duration-300 group/link">
                 Learn more about me
@@ -139,13 +150,13 @@ const marqueeItems = [
             <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-10 sm:p-12 flex flex-col justify-center">
               <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">The Full Picture</p>
               <p class="text-sm text-(--color-text-secondary) leading-relaxed mb-3">
-                I build <span class="text-(--color-text) font-semibold">complete products</span> — from understanding the business problem to shipping the solution.
+                I build <span class="text-(--color-text) font-semibold">complete products</span>, from understanding the business problem to shipping the solution.
               </p>
               <p class="text-sm text-(--color-text-secondary) leading-relaxed mb-3">
                 Currently at <span class="text-(--color-text) font-semibold">Aptean</span>, building ERP extensions for food & beverage industries using AL, Business Central, and low-code platforms.
               </p>
               <p class="text-sm text-(--color-text-secondary) leading-relaxed">
-                Outside work — I create <span class="text-(--color-text) font-semibold">visual content</span>, ride motorcycles, and explore how systems work at scale.
+                Outside work, I create <span class="text-(--color-text) font-semibold">visual content</span>, ride motorcycles, and explore how systems work at scale.
               </p>
             </div>
           </div>
@@ -231,7 +242,7 @@ const marqueeItems = [
         <div>
           <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-2">On the Road</p>
           <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Recent Adventures</h2>
-          <p class="mt-3 max-w-lg text-(--color-text-secondary)">{TRAVEL_TIMELINE.length} trips and counting — bikes, cars, trains, and buses across South India.</p>
+          <p class="mt-3 max-w-lg text-(--color-text-secondary)">{TRAVEL_TIMELINE.length} trips and counting. Bikes, cars, trains, and buses across South India.</p>
         </div>
         <Button href="/travel" variant="outline">
           Full Timeline
@@ -306,7 +317,7 @@ const marqueeItems = [
         <div>
           <p class="font-mono text-sm uppercase tracking-widest text-(--color-accent) mb-2">Visual Stories</p>
           <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Gallery</h2>
-          <p class="mt-3 max-w-lg text-(--color-text-secondary)">Moments captured through my lens — travel, rides, and everyday beauty.</p>
+          <p class="mt-3 max-w-lg text-(--color-text-secondary)">Moments captured through my lens. Travel, rides, and everyday beauty.</p>
         </div>
         <Button href="/gallery" variant="outline">
           View All
@@ -435,19 +446,38 @@ const marqueeItems = [
         title="Services"
         subtitle="I blend engineering and creativity to deliver exceptional digital experiences."
       />
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="bento-grid">
         {
           SERVICES.map((service, i) => (
             <div
-              class="scroll-card group relative rounded-2xl border border-(--color-border) bg-(--color-bg) overflow-hidden transition-all duration-500 hover:border-(--color-accent)/40 hover:shadow-lg hover:shadow-(--color-accent)/5"
-              style={`--card-delay: ${i * 0.1}s`}
+              class={`bento-card group ${i === 0 ? 'bento-card--wide' : ''}`}
+              style={`--card-index: ${i}`}
             >
-              <!-- Accent top bar -->
-              <div class="h-[2px] w-full bg-gradient-to-r from-(--color-accent)/60 via-(--color-accent)/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <!-- Animated gradient border -->
+              <div class="bento-card__border" aria-hidden="true"></div>
 
-              <div class="p-6">
-                <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-(--color-accent) transition-all duration-500 group-hover:bg-(--color-accent) group-hover:text-(--color-bg) group-hover:scale-110">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <!-- Spotlight glow on hover -->
+              <div class="bento-card__glow" aria-hidden="true"></div>
+
+              <!-- Background pattern -->
+              <div class="bento-card__pattern" aria-hidden="true">
+                {service.icon === "video" && (
+                  <svg class="bento-card__bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+                    <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                )}
+                {service.icon === "camera" && (
+                  <svg class="bento-card__bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+                    <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                )}
+              </div>
+
+              <div class="bento-card__content">
+                <!-- Icon -->
+                <div class="bento-card__icon">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     {service.icon === "video" && (
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     )}
@@ -456,17 +486,23 @@ const marqueeItems = [
                     )}
                   </svg>
                 </div>
-                <h3 class="font-display text-lg font-semibold">{service.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-(--color-text-secondary)">
-                  {service.description}
-                </p>
+
+                <!-- Text -->
+                <h3 class="bento-card__title">{service.title}</h3>
+                <p class="bento-card__desc">{service.description}</p>
+
                 <!-- Feature tags -->
-                <div class="mt-4 flex flex-wrap gap-2">
+                <div class="bento-card__tags">
                   {service.features.map((f) => (
-                    <span class="rounded-full border border-(--color-border) px-2.5 py-0.5 text-[11px] text-(--color-text-secondary) transition-colors duration-300 group-hover:border-(--color-accent)/30 group-hover:text-(--color-accent)">
-                      {f}
-                    </span>
+                    <span class="bento-tag">{f}</span>
                   ))}
+                </div>
+
+                <!-- Arrow indicator -->
+                <div class="bento-card__arrow">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -480,21 +516,59 @@ const marqueeItems = [
   <section class="py-24 sm:py-32 border-t border-(--color-border)">
     <div class="container-custom">
       <SectionHeading
-        label="Latest Writing"
-        title="From the Blog"
-        subtitle="Thoughts on engineering, creativity, and building things."
+        label="Blog"
+        title="Latest Posts"
+        subtitle="Gear breakdowns, build logs, and lessons from shipping fast with AI."
       />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Timeline layout -->
+      <div class="blog-timeline">
+        <div class="blog-timeline__line" aria-hidden="true"></div>
         {
-          recentPosts.map((post) => (
-            <Card
-              title={post.data.title}
-              description={post.data.description}
-              href={`/blog/${post.id}`}
-              tags={post.data.tags}
-              date={post.data.date}
-              image={post.data.image}
-            />
+          recentPosts.map((post, i) => (
+            <a href={`/blog/${post.id}`} class="blog-timeline__item group" style={`--item-index: ${i}`}>
+              <!-- Date marker -->
+              <div class="blog-timeline__marker">
+                <div class="blog-timeline__dot"></div>
+                <time
+                  datetime={post.data.date.toISOString()}
+                  class="blog-timeline__date"
+                >
+                  {post.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                </time>
+              </div>
+
+              <!-- Card -->
+              <div class="blog-timeline__card">
+                {post.data.image && (
+                  <div class="blog-timeline__img-wrap">
+                    <img
+                      src={post.data.image}
+                      alt={post.data.title}
+                      class="blog-timeline__img"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div class="blog-timeline__body">
+                  <h3 class="blog-timeline__title">{post.data.title}</h3>
+                  <p class="blog-timeline__desc">{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <div class="blog-timeline__tags">
+                      {post.data.tags.map((tag) => (
+                        <span class="blog-timeline__tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                  <span class="blog-timeline__read">
+                    Read article
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
           ))
         }
       </div>
@@ -505,7 +579,7 @@ const marqueeItems = [
           </p>
         )
       }
-      <div class="mt-12 text-center">
+      <div class="mt-14 text-center">
         <Button href="/blog" variant="outline">
           Read All Posts
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -576,6 +650,114 @@ const marqueeItems = [
       transform: translateY(-105%);
       pointer-events: none;
     }
+
+    /* ── Gate: Click to Enter ──────────────────────────── */
+    .intro-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 400ms ease;
+    }
+
+    .gate-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      animation: gate-fade-in 800ms ease forwards;
+    }
+
+    @keyframes gate-fade-in {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gate-name {
+      font-family: var(--font-mono);
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .gate-slash {
+      color: #c2410c;
+    }
+
+    .gate-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid rgb(15 23 42 / 0.2);
+      background: rgb(255 255 255 / 0.5);
+      cursor: pointer;
+      transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+    }
+
+    .gate-btn:hover {
+      transform: scale(1.08);
+      border-color: #c2410c;
+      background: rgb(194 65 12 / 0.08);
+    }
+
+    .gate-btn-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgb(194 65 12 / 0.3);
+      animation: gate-ring-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gate-ring-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.12); opacity: 0.8; }
+    }
+
+    .gate-btn-icon {
+      width: 28px;
+      height: 28px;
+      color: #0f172a;
+      margin-left: 3px;
+    }
+
+    .gate-hint {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: none;
+      color: rgb(15 23 42 / 0.4);
+      animation: gate-hint-pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes gate-hint-pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* Dark mode gate overrides */
+    :global(.dark) .gate-name { color: #fafaf9; }
+    :global(.dark) .gate-slash { color: #c4ff00; }
+    :global(.dark) .gate-btn {
+      border-color: rgb(255 255 255 / 0.12);
+      background: rgb(255 255 255 / 0.05);
+    }
+    :global(.dark) .gate-btn:hover {
+      border-color: #c4ff00;
+      background: rgb(196 255 0 / 0.08);
+    }
+    :global(.dark) .gate-btn-ring { border-color: rgb(196 255 0 / 0.3); }
+    :global(.dark) .gate-btn-icon { color: #fafaf9; }
+    :global(.dark) .gate-hint { color: rgb(255 255 255 / 0.3); }
 
     .intro-grid {
       position: absolute;
@@ -857,80 +1039,88 @@ const marqueeItems = [
     /* ── Dark mode intro overrides ──────────────────────── */
     :global(.dark) .intro-overlay {
       background:
-        radial-gradient(circle at 85% 14%, rgb(249 115 22 / 0.08), transparent 28%),
-        radial-gradient(circle at 15% 88%, rgb(14 116 144 / 0.06), transparent 32%),
-        #0a0a0c;
+        radial-gradient(circle at 85% 14%, rgb(196 255 0 / 0.06), transparent 28%),
+        radial-gradient(circle at 15% 88%, rgb(6 182 212 / 0.05), transparent 32%),
+        radial-gradient(circle at 60% 50%, rgb(139 92 246 / 0.04), transparent 40%),
+        #09090b;
     }
 
     :global(.dark) .intro-overlay::before {
       background-image: radial-gradient(
         circle at 1px 1px,
-        rgb(255 255 255 / 0.06) 1px,
+        rgb(255 255 255 / 0.04) 1px,
         transparent 0
       );
     }
 
     :global(.dark) .intro-grid {
       background:
-        linear-gradient(transparent 49%, rgb(255 255 255 / 0.04) 50%, transparent 51%) 0 0 / 100% 70px,
-        linear-gradient(90deg, transparent 49%, rgb(255 255 255 / 0.03) 50%, transparent 51%) 0 0 / 70px 100%;
+        linear-gradient(transparent 49%, rgb(255 255 255 / 0.03) 50%, transparent 51%) 0 0 / 100% 70px,
+        linear-gradient(90deg, transparent 49%, rgb(255 255 255 / 0.025) 50%, transparent 51%) 0 0 / 70px 100%;
     }
 
     :global(.dark) .intro-frame {
-      border-color: rgb(255 255 255 / 0.1);
-      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
+      border-color: rgb(255 255 255 / 0.08);
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.4);
     }
 
     :global(.dark) .flash-line {
       color: #fafaf9;
-      text-shadow: 0 4px 18px rgb(0 0 0 / 0.3);
+      text-shadow: 0 4px 18px rgb(0 0 0 / 0.4);
     }
 
     :global(.dark) .flash-line em {
-      color: #f97316;
-      text-shadow: 0 0 14px rgb(249 115 22 / 0.25);
+      color: #c4ff00;
+      text-shadow: 0 0 14px rgb(196 255 0 / 0.3);
     }
 
     :global(.dark) .rev-eyebrow {
-      color: rgb(255 255 255 / 0.45);
+      color: rgb(255 255 255 / 0.4);
     }
 
     :global(.dark) .rev-divider {
-      background: linear-gradient(90deg, #fafaf9, #f97316);
-      box-shadow: 0 0 12px rgb(249 115 22 / 0.3);
+      background: linear-gradient(90deg, #fafaf9, #c4ff00);
+      box-shadow: 0 0 12px rgb(196 255 0 / 0.25);
     }
 
     :global(.dark) .rev-name {
       color: #fafaf9;
     }
 
+    :global(.dark) .name-bottom {
+      background: linear-gradient(110deg, #c4ff00 0%, #d4ff33 50%, #e8ff80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
     :global(.dark) .rev-roles {
-      color: rgb(255 255 255 / 0.4);
+      color: rgb(255 255 255 / 0.35);
     }
 
     :global(.dark) .rev-cta {
-      color: #f97316;
+      color: #c4ff00;
     }
 
     :global(.dark) .intro-progress-bar {
-      background: rgb(255 255 255 / 0.08);
+      background: rgb(255 255 255 / 0.06);
     }
 
     :global(.dark) .intro-progress-fill {
-      background: linear-gradient(90deg, #fafaf9, #f97316, #fb923c);
-      box-shadow: 0 0 10px rgb(249 115 22 / 0.45);
+      background: linear-gradient(90deg, #c4ff00, #d4ff33, #06b6d4);
+      box-shadow: 0 0 10px rgb(196 255 0 / 0.4);
     }
 
     :global(.dark) .intro-skip {
-      border-color: rgb(255 255 255 / 0.15);
-      background: rgb(255 255 255 / 0.08);
-      color: rgb(255 255 255 / 0.5);
+      border-color: rgb(255 255 255 / 0.1);
+      background: rgb(255 255 255 / 0.05);
+      color: rgb(255 255 255 / 0.45);
     }
 
     :global(.dark) .intro-skip:hover {
-      color: rgb(255 255 255 / 0.9);
-      border-color: rgb(249 115 22 / 0.45);
-      background: rgb(249 115 22 / 0.14);
+      color: #c4ff00;
+      border-color: rgb(196 255 0 / 0.35);
+      background: rgb(196 255 0 / 0.08);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -941,7 +1131,11 @@ const marqueeItems = [
       .intro-reveal.is-visible .rev-roles,
       .intro-reveal.is-visible .rev-cta,
       .rev-cta::after,
-      .intro-skip {
+      .intro-skip,
+      .gate-content,
+      .gate-btn-ring,
+      .gate-hint,
+      .gate-name {
         animation: none;
       }
 
@@ -951,7 +1145,8 @@ const marqueeItems = [
       .name-bottom,
       .rev-roles,
       .rev-cta,
-      .intro-skip {
+      .intro-skip,
+      .gate-content {
         opacity: 1;
         transform: none;
       }
@@ -959,6 +1154,280 @@ const marqueeItems = [
       .rev-divider {
         width: 64px;
       }
+    }
+
+    /* ── Bento Service Cards ─────────────────────────────── */
+    /* (Shared styles in global.css) */
+
+    /* ── Blog Timeline ───────────────────────────────────── */
+    .blog-timeline {
+      position: relative;
+      padding-left: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline {
+        padding-left: 3.5rem;
+      }
+    }
+
+    .blog-timeline__line {
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--color-accent),
+        var(--color-border) 30%,
+        var(--color-border) 70%,
+        transparent
+      );
+      border-radius: 999px;
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__line {
+        left: 8px;
+      }
+    }
+
+    .blog-timeline__item {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      opacity: 0;
+      transform: translateX(-16px);
+      animation: blog-tl-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--item-index) * 0.12s + 0.15s);
+    }
+
+    @keyframes blog-tl-enter {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .blog-timeline__marker {
+      position: absolute;
+      left: -2.5rem;
+      top: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__marker {
+        left: -3.5rem;
+      }
+    }
+
+    .blog-timeline__dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      background: var(--color-bg);
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__dot {
+        width: 18px;
+        height: 18px;
+        border-width: 3px;
+      }
+    }
+
+    .blog-timeline__item:hover .blog-timeline__dot {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 40%, transparent);
+      transform: scale(1.2);
+    }
+
+    .blog-timeline__date {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .blog-timeline__date {
+        display: block;
+        position: absolute;
+        left: -11rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 9rem;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+        transition: color 0.3s ease;
+      }
+
+      .blog-timeline__item:hover .blog-timeline__date {
+        color: var(--color-accent);
+      }
+
+      .blog-timeline {
+        padding-left: 14rem;
+      }
+
+      .blog-timeline__line {
+        left: 12.7rem;
+      }
+
+      .blog-timeline__marker {
+        left: -1.5rem;
+      }
+    }
+
+    .blog-timeline__card {
+      border-radius: 1.15rem;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__card {
+        flex-direction: row;
+      }
+    }
+
+    .blog-timeline__item:hover .blog-timeline__card {
+      border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+      transform: translateX(6px);
+      box-shadow:
+        0 4px 24px color-mix(in srgb, var(--color-accent) 6%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 8%, transparent);
+    }
+
+    .blog-timeline__img-wrap {
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__img-wrap {
+        width: 220px;
+      }
+    }
+
+    .blog-timeline__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 16 / 9;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 640px) {
+      .blog-timeline__img {
+        aspect-ratio: auto;
+        min-height: 100%;
+      }
+    }
+
+    .blog-timeline__item:hover .blog-timeline__img {
+      transform: scale(1.05);
+    }
+
+    .blog-timeline__body {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .blog-timeline__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      transition: color 0.3s ease;
+    }
+
+    .blog-timeline__item:hover .blog-timeline__title {
+      color: var(--color-accent);
+    }
+
+    .blog-timeline__desc {
+      margin: 0.45rem 0 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .blog-timeline__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.9rem;
+    }
+
+    .blog-timeline__tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: color-mix(in srgb, var(--color-bg-secondary) 80%, transparent);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+      transition: all 0.35s ease;
+    }
+
+    .blog-timeline__item:hover .blog-timeline__tag {
+      border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+      color: var(--color-accent);
+    }
+
+    .blog-timeline__read {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      transition: all 0.35s ease;
+    }
+
+    .blog-timeline__read svg {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .blog-timeline__item:hover .blog-timeline__read {
+      color: var(--color-accent);
+    }
+
+    .blog-timeline__item:hover .blog-timeline__read svg {
+      transform: translateX(4px);
     }
 
     .timeline-rail {
@@ -1050,11 +1519,17 @@ const marqueeItems = [
 
   <!-- Scroll reveal observer -->
   <script>
+    import {
+      playPop, playWhoosh, playImpact, playShimmer, playDrone,
+      playBlip, playTick, playCountComplete, isEnabled
+    } from '../lib/sound-engine';
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            playPop();
             observer.unobserve(entry.target);
           }
         });
@@ -1072,6 +1547,8 @@ const marqueeItems = [
       const stage = document.getElementById("intro-stage") as HTMLElement | null;
       const reveal = document.getElementById("intro-reveal") as HTMLElement | null;
       const progressFill = document.getElementById("intro-pfill") as HTMLElement | null;
+      const gate = document.getElementById("intro-gate") as HTMLElement | null;
+      const startBtn = document.getElementById("intro-start") as HTMLButtonElement | null;
       const flashes = Array.from(document.querySelectorAll<HTMLElement>(".flash-line"));
       if (!overlay) return;
 
@@ -1084,10 +1561,14 @@ const marqueeItems = [
         timers.push(window.setTimeout(callback, delay));
       };
 
+      let droneHandle: { stop: () => void } | null = null;
+
       const finish = () => {
         timers.forEach((timer) => clearTimeout(timer));
+        droneHandle?.stop();
         overlay.classList.add("is-hidden");
         document.body.style.overflow = "";
+        (window as any).__dsgIntroDone = true;
         window.setTimeout(() => {
           overlay.remove();
         }, 1100);
@@ -1095,10 +1576,12 @@ const marqueeItems = [
 
       const onSkip = () => {
         sessionStorage.setItem(seenKey, "1");
+        playWhoosh();
         finish();
       };
 
       if (seen || reduced) {
+        (window as any).__dsgIntroDone = true;
         finish();
         return;
       }
@@ -1107,44 +1590,81 @@ const marqueeItems = [
       overlay.setAttribute("aria-hidden", "false");
       skip?.addEventListener("click", onSkip);
 
-      const hold = 760;
-      flashes.forEach((line, index) => {
+      // ─── Run the actual intro sequence (called after gate click) ───
+      const runIntroSequence = () => {
+        // Hide the gate
+        if (gate) {
+          gate.style.opacity = "0";
+          gate.style.pointerEvents = "none";
+          setTimeout(() => { gate.style.display = "none"; }, 400);
+        }
+
+        // Unlock audio context with this user gesture
+        import('../lib/sound-engine').then(m => m.earlyUnlock());
+
+        // Start ambient drone synced to intro
         schedule(() => {
-          line.classList.add("slam-in");
-        }, index * hold);
+          droneHandle = playDrone(6200);
+        }, 100);
 
-        schedule(() => {
-          line.classList.remove("slam-in");
-          line.classList.add("slam-out");
-        }, index * hold + hold - 180);
-      });
+        const hold = 760;
+        flashes.forEach((line, index) => {
+          schedule(() => {
+            line.classList.add("slam-in");
+            playWhoosh();
+          }, index * hold);
 
-      const revealAt = flashes.length * hold + 380;
-      schedule(() => {
-        stage?.classList.add("beat-drop");
-      }, revealAt - 180);
-
-      schedule(() => {
-        overlay.classList.add("is-reveal");
-        if (stage) stage.style.display = "none";
-        reveal?.classList.add("is-visible");
-      }, revealAt);
-
-      const total = 6200;
-      if (progressFill) {
-        progressFill.style.transition = `width ${total}ms linear`;
-        requestAnimationFrame(() => {
-          progressFill.style.width = "100%";
+          schedule(() => {
+            line.classList.remove("slam-in");
+            line.classList.add("slam-out");
+          }, index * hold + hold - 180);
         });
-      }
 
-      schedule(() => {
-        sessionStorage.setItem(seenKey, "1");
-        finish();
-      }, total);
+        const revealAt = flashes.length * hold + 380;
+        schedule(() => {
+          stage?.classList.add("beat-drop");
+          playImpact();
+        }, revealAt - 180);
+
+        schedule(() => {
+          overlay.classList.add("is-reveal");
+          if (stage) stage.style.display = "none";
+          reveal?.classList.add("is-visible");
+          playShimmer();
+        }, revealAt);
+
+        const total = 6200;
+        if (progressFill) {
+          progressFill.style.transition = `width ${total}ms linear`;
+          requestAnimationFrame(() => {
+            progressFill.style.width = "100%";
+          });
+        }
+
+        schedule(() => {
+          sessionStorage.setItem(seenKey, "1");
+          playWhoosh();
+          finish();
+        }, total);
+      }; // end runIntroSequence
+
+      // ─── Gate: wait for user click to start (unlocks audio) ───
+      if (startBtn && gate) {
+        startBtn.addEventListener("click", runIntroSequence);
+        // Also allow clicking anywhere on the gate
+        gate.addEventListener("click", (e) => {
+          if (e.target === gate || (e.target as HTMLElement).closest('.gate-content')) {
+            runIntroSequence();
+          }
+        });
+      } else {
+        // Fallback if gate elements missing
+        runIntroSequence();
+      }
 
       host.__homeIntroCleanup = () => {
         timers.forEach((timer) => clearTimeout(timer));
+        droneHandle?.stop();
         skip?.removeEventListener("click", onSkip);
         document.body.style.overflow = "";
         host.__homeIntroCleanup = undefined;
@@ -1187,6 +1707,8 @@ const marqueeItems = [
       }
     };
 
+    let timelineVisible = false;
+
     const startAdventureAnimation = () => {
       if (!timelineRail || !timelineMarker || adventureDots.length === 0) return;
 
@@ -1201,11 +1723,31 @@ const marqueeItems = [
       adventureTimer = window.setInterval(() => {
         adventureIndex = (adventureIndex + 1) % adventureDots.length;
         positionMarker(adventureDots[adventureIndex]);
+        if (timelineVisible) playBlip();
       }, 1400);
+
+      // Only play blip when the timeline section is in view
+      const timelineSection = timelineRail.closest('section');
+      if (timelineSection) {
+        const tlObserver = new IntersectionObserver(
+          ([entry]) => { timelineVisible = entry.isIntersecting; },
+          { threshold: 0.2 }
+        );
+        tlObserver.observe(timelineSection);
+      }
     };
 
     initHomeIntro();
     startAdventureAnimation();
+
+    // Bento card spotlight glow tracking
+    document.querySelectorAll<HTMLElement>(".bento-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.querySelector<HTMLElement>(".bento-card__glow")?.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+        card.querySelector<HTMLElement>(".bento-card__glow")?.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
+      });
+    });
 
     window.addEventListener("resize", () => {
       if (adventureDots.length > 0) {

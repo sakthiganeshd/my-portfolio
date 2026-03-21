@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { playTick, playCountComplete } from "../../lib/sound-engine";
 
 interface CounterProps {
   end: number;
@@ -8,8 +9,35 @@ interface CounterProps {
 
 export default function Counter({ end, suffix = "", duration = 2000 }: CounterProps) {
   const [count, setCount] = useState(0);
-  const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
+  const hasStarted = useRef(false);
+  const lastTickSound = useRef(0);
+
+  const animate = useCallback(() => {
+    const startTime = performance.now();
+
+    function tick(now: number) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(eased * end);
+      setCount(value);
+
+      // Play tick sound every ~200ms during counting
+      if (now - lastTickSound.current > 200) {
+        playTick();
+        lastTickSound.current = now;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        playCountComplete(); // Celebration sound on count finish
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }, [end, duration]);
 
   useEffect(() => {
     const el = ref.current;
@@ -17,8 +45,10 @@ export default function Counter({ end, suffix = "", duration = 2000 }: CounterPr
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true);
+        if (entry.isIntersecting && !hasStarted.current) {
+          hasStarted.current = true;
+          animate();
+          observer.disconnect();
         }
       },
       { threshold: 0.3 }
@@ -26,27 +56,7 @@ export default function Counter({ end, suffix = "", duration = 2000 }: CounterPr
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [started]);
-
-  useEffect(() => {
-    if (!started) return;
-
-    const startTime = performance.now();
-
-    function animate(now: number) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * end));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    }
-
-    requestAnimationFrame(animate);
-  }, [started, end, duration]);
+  }, [animate]);
 
   return (
     <span ref={ref}>

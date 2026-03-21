@@ -48,6 +48,12 @@
     --color-accent-hover: #d4ff33;
   }
 
+  /* Global focus-visible ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
   ::selection {
     background-color: var(--color-accent);
     color: #09090b;
@@ -194,19 +200,21 @@
 
 
 
-  /* Spotlight that follows cursor */
+  /* Spotlight that follows cursor via CSS custom properties */
   .site-bg-spotlight {
     position: fixed;
     width: 800px;
     height: 800px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
+    transform: translate(
+      calc(var(--mouse-x, 50vw) - 400px),
+      calc(var(--mouse-y, 50vh) - 400px)
+    );
     background: radial-gradient(circle, var(--color-accent), transparent 70%);
     opacity: 0.06;
     z-index: -3;
     pointer-events: none;
-    will-change: transform;
     contain: strict;
   }
 
@@ -360,4 +368,219 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* === Lightweight FadeIn (replaces framer-motion) === */
+.fade-in-view {
+  opacity: 0;
+  transform: var(--fade-from, translateY(24px));
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: var(--fade-delay, 0s);
+}
+
+.fade-in-view.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* === Shared Bento Card System === */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.bento-card {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  min-height: 280px;
+  opacity: 0;
+  transform: translateY(32px);
+  animation: bento-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--card-index) * 0.15s + 0.1s);
+}
+
+@keyframes bento-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bento-card__border {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  padding: 1px;
+  background: conic-gradient(from var(--border-angle, 0deg), transparent 40%, var(--color-accent) 50%, transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  animation: border-spin 4s linear infinite;
+}
+
+.bento-card:hover .bento-card__border { opacity: 1; }
+
+@keyframes border-spin {
+  to { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(1.25rem - 1px);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  z-index: 0;
+  transition: border-color 0.4s ease;
+}
+
+.bento-card:hover::before {
+  border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.bento-card__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(600px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bento-card:hover .bento-card__glow { opacity: 1; }
+
+.bento-card__pattern {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.9) rotate(-8deg);
+}
+
+.bento-card:hover .bento-card__pattern { opacity: 0.08; transform: scale(1) rotate(0deg); }
+
+.bento-card__bg-icon { width: 180px; height: 180px; stroke: var(--color-accent); }
+
+.bento-card__content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bento-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  margin-bottom: 1.25rem;
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover .bento-card__icon {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.bento-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.bento-card:hover .bento-card__title { color: var(--color-accent); }
+
+.bento-card__desc {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.bento-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.bento-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: color-mix(in srgb, var(--color-bg-secondary) 60%, transparent);
+  transition: all 0.35s ease;
+}
+
+.bento-card:hover .bento-tag {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
+}
+
+.bento-card__arrow {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover .bento-card__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }

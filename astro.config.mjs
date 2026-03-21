@@ -14,6 +14,10 @@ export default defineConfig({
   image: {
     domains: [],
   },
+  server: {
+    port: 4321,
+    host: true,
+  },
   vite: {
     plugins: [tailwindcss()],
   },

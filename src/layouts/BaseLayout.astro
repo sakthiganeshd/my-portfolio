@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const pageTitle = title === SITE.title ? `${SITE.name} — ${title}` : `${title} — ${SITE.name}`;
+const pageTitle = title === SITE.title ? `${SITE.name} | ${title}` : `${title} | ${SITE.name}`;
 ---
 
 <!doctype html>
@@ -48,13 +48,26 @@ const pageTitle = title === SITE.title ? `${SITE.name} — ${title}` : `${title}
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.site)} />
 
-    <!-- Fonts -->
+    <!-- Fonts: preconnect + preload critical font, then load all -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Dark mode - prevent flash -->
     <script is:inline>
@@ -83,26 +96,68 @@ const pageTitle = title === SITE.title ? `${SITE.name} — ${title}` : `${title}
     <div class="site-bg-spotlight" aria-hidden="true"></div>
 
     <Header />
-    <main>
+    <main id="main-content">
       <slot />
     </main>
     <Footer />
 
-    <!-- Spotlight follows mouse (rAF-throttled) -->
+    <!-- Spotlight follows mouse (CSS custom properties - no layout thrash) -->
     <script>
-      const spotlight = document.querySelector('.site-bg-spotlight') as HTMLElement;
-      if (spotlight) {
-        let ticking = false;
-        document.addEventListener('mousemove', (e) => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(() => {
-              spotlight.style.transform = `translate(${e.clientX - 400}px, ${e.clientY - 400}px)`;
-              ticking = false;
-            });
-          }
-        }, { passive: true });
+      const root = document.documentElement;
+      let ticking = false;
+      document.addEventListener('mousemove', (e: MouseEvent) => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            root.style.setProperty('--mouse-x', `${e.clientX}px`);
+            root.style.setProperty('--mouse-y', `${e.clientY}px`);
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+    </script>
+
+    <!-- Global Sound Engine Init + UI Sound Hooks -->
+    <script>
+      import { loadPreference, playClick, playHover, playFlip, playSwipe, earlyUnlock } from '../lib/sound-engine';
+
+      // Load user preference on boot
+      loadPreference();
+
+      // Silently unlock AudioContext on the very first user gesture
+      function onFirstInteraction() {
+        earlyUnlock();
+        document.removeEventListener('click', onFirstInteraction, true);
+        document.removeEventListener('keydown', onFirstInteraction, true);
+        document.removeEventListener('touchstart', onFirstInteraction, true);
       }
+      document.addEventListener('click', onFirstInteraction, { capture: true, once: false });
+      document.addEventListener('keydown', onFirstInteraction, { capture: true, once: false });
+      document.addEventListener('touchstart', onFirstInteraction, { capture: true, once: false });
+
+      // ─── Global: Button hover & click sounds ───
+      document.addEventListener('mouseenter', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.matches?.('a, button, [role="button"]') || target.closest?.('a, button, [role="button"]')) {
+          playHover();
+        }
+      }, true);
+
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.matches?.('a, button, [role="button"]') || target.closest?.('a, button, [role="button"]')) {
+          playClick();
+        }
+      }, true);
+
+      // ─── Global: Flip card sound ───
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('mouseenter', () => playFlip(), { passive: true });
+      });
+
+      // ─── Global: Mobile menu slide sound ───
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      mobileMenuBtn?.addEventListener('click', () => playSwipe());
     </script>
   </body>
 </html>

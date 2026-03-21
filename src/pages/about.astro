@@ -304,7 +304,7 @@ const exploring = [
               <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-6 flex flex-col justify-center">
                 <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">What This Means</p>
                 <p class="text-xs text-(--color-text-secondary) leading-relaxed mb-2">
-                  I design and ship <span class="font-semibold text-(--color-text)">end-to-end ERP products</span> — from gathering business requirements to production release.
+                  I design and ship <span class="font-semibold text-(--color-text)">end-to-end ERP products</span>, from gathering business requirements to production release.
                 </p>
                 <p class="text-xs text-(--color-text-secondary) leading-relaxed">
                   Specialized in <span class="font-semibold text-(--color-text)">AL language</span>, Business Central extensions, and translating complex business logic into maintainable code.
@@ -366,7 +366,7 @@ const exploring = [
               <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-6 flex flex-col justify-center">
                 <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">What This Means</p>
                 <p class="text-xs text-(--color-text-secondary) leading-relaxed mb-2">
-                  I produce <span class="font-semibold text-(--color-text)">professional-grade video content</span> — from concept to final cut using Premiere Pro and CapCut.
+                  I produce <span class="font-semibold text-(--color-text)">professional-grade video content</span>, from concept to final cut using Premiere Pro and CapCut.
                 </p>
                 <p class="text-xs text-(--color-text-secondary) leading-relaxed">
                   Skilled in <span class="font-semibold text-(--color-text)">visual storytelling</span> through photography, short-form content, and engaging brand videos.
@@ -413,10 +413,10 @@ const exploring = [
                 I run a <span class="font-semibold text-(--color-text)">YouTube channel</span> (@sakthi_ganesh_d) creating content around tech, travel, and visual arts.
               </p>
               <p class="text-xs text-(--color-text-secondary) leading-relaxed mb-2">
-                Motorcycle touring isn't just a hobby — it teaches <span class="font-semibold text-(--color-text)">patience, planning, and adaptability</span> under pressure.
+                Motorcycle touring isn't just a hobby. It teaches <span class="font-semibold text-(--color-text)">patience, planning, and adaptability</span> under pressure.
               </p>
               <p class="text-xs text-(--color-text-secondary) leading-relaxed">
-                Photography sharpens my eye for <span class="font-semibold text-(--color-text)">design, composition, and detail</span> — skills that carry into product work.
+                Photography sharpens my eye for <span class="font-semibold text-(--color-text)">design, composition, and detail</span>. Skills that carry into product work.
               </p>
             </div>
           </div>
@@ -434,15 +434,15 @@ const exploring = [
                 ))}
               </div>
               <p class="mt-4 text-xs text-(--color-text-secondary) italic">
-                Building products isn't just technical — it's contextual.
+                Building products isn't just technical. It's contextual.
               </p>
             </div>
             <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-bg-secondary) p-8 flex flex-col justify-center">
               <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-3">Why These Matter</p>
               <div class="space-y-3 text-xs text-(--color-text-secondary)">
-                <p>📈 <span class="font-semibold text-(--color-text)">Stocks & Mutual Funds</span> — Understanding how markets move teaches risk assessment and long-term thinking.</p>
-                <p>🌍 <span class="font-semibold text-(--color-text)">Geopolitics</span> — Global patterns shape the industries I build for. Context changes everything.</p>
-                <p>🧠 <span class="font-semibold text-(--color-text)">Systems Thinking</span> — Seeing the big picture helps me design products that actually scale.</p>
+                <p>📈 <span class="font-semibold text-(--color-text)">Stocks & Mutual Funds</span>: Understanding how markets move teaches risk assessment and long-term thinking.</p>
+                <p>🌍 <span class="font-semibold text-(--color-text)">Geopolitics</span>: Global patterns shape the industries I build for. Context changes everything.</p>
+                <p>🧠 <span class="font-semibold text-(--color-text)">Systems Thinking</span>: Seeing the big picture helps me design products that actually scale.</p>
               </div>
             </div>
           </div>
@@ -463,7 +463,7 @@ const exploring = [
           <div class="flip-card-back rounded-2xl border border-(--color-accent)/40 bg-(--color-accent)/5 p-10 flex flex-col items-center justify-center text-center">
             <p class="font-mono text-[10px] uppercase tracking-widest text-(--color-accent) mb-4">My Philosophy</p>
             <div class="space-y-3 text-sm text-(--color-text-secondary) max-w-lg">
-              <p>I don't chase titles or tech stacks — I chase <span class="font-semibold text-(--color-text)">impact</span>.</p>
+              <p>I don't chase titles or tech stacks. I chase <span class="font-semibold text-(--color-text)">impact</span>.</p>
               <p>Every product I build starts with <span class="font-semibold text-(--color-text)">"what problem does this solve?"</span></p>
               <p>I believe the best engineers are the ones who understand the <span class="font-semibold text-(--color-text)">business as deeply as the code</span>.</p>
             </div>
@@ -484,11 +484,14 @@ const exploring = [
   </section>
 
   <script>
+    import { playPop } from "../lib/sound-engine";
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            playPop();
             observer.unobserve(entry.target);
           }
         });

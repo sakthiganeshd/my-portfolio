@@ -1,0 +1,71 @@
+---
+---
+
+<button
+  id="sound-toggle"
+  class="rounded-lg p-2 text-(--color-text-secondary) hover:text-(--color-text) transition-colors"
+  aria-label="Toggle sound effects"
+  title="Toggle sound effects"
+>
+  <!-- Speaker On icon (shown when sound is enabled) -->
+  <svg
+    id="sound-on-icon"
+    class="h-5 w-5"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M15.536 8.464a5 5 0 010 7.072M17.95 6.05a8 8 0 010 11.9M6.5 8.5H4a1 1 0 00-1 1v5a1 1 0 001 1h2.5l4.5 4V4.5l-4.5 4z"
+    />
+  </svg>
+  <!-- Speaker Off icon (shown when sound is muted) -->
+  <svg
+    id="sound-off-icon"
+    class="hidden h-5 w-5"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707A1 1 0 0112 4.586v14.828a1 1 0 01-1.707.707L5.586 15z"
+    />
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
+    />
+  </svg>
+</button>
+
+<script>
+  import { isEnabled, setEnabled, loadPreference } from "../../lib/sound-engine";
+
+  loadPreference();
+
+  const btn = document.getElementById("sound-toggle");
+  const onIcon = document.getElementById("sound-on-icon");
+  const offIcon = document.getElementById("sound-off-icon");
+
+  function updateIcons() {
+    const enabled = isEnabled();
+    if (onIcon && offIcon) {
+      onIcon.classList.toggle("hidden", !enabled);
+      offIcon.classList.toggle("hidden", enabled);
+    }
+  }
+
+  updateIcons();
+
+  btn?.addEventListener("click", () => {
+    setEnabled(!isEnabled());
+    updateIcons();
+  });
+</script>

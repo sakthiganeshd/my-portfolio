@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE, SOCIAL_LINKS } from "../lib/constants";
 ---
 
-<BaseLayout title="Contact" description="Get in touch — let's collaborate on your next project.">
+<BaseLayout title="Contact" description="Get in touch. Let's collaborate on your next project.">
   <section class="py-24 sm:py-32">
     <div class="container-custom">
       <div class="mx-auto max-w-3xl">
@@ -76,9 +76,9 @@ import { SITE, SOCIAL_LINKS } from "../lib/constants";
           <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
           <input type="hidden" name="subject" id="hidden-subject" />
           <input type="hidden" name="from_name" value="Portfolio Contact Form" />
-          <input type="checkbox" name="botcheck" class="hidden" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <div id="form-status" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+          <div id="form-status" class="hidden rounded-xl px-4 py-3 text-sm font-medium" role="alert" aria-live="polite"></div>
 
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -162,6 +162,8 @@ import { SITE, SOCIAL_LINKS } from "../lib/constants";
 </BaseLayout>
 
 <script>
+  import { playWhoosh, playShimmer, playImpact } from "../lib/sound-engine";
+
   const form = document.getElementById("contact-form") as HTMLFormElement;
   const status = document.getElementById("form-status")!;
   const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
@@ -171,6 +173,7 @@ import { SITE, SOCIAL_LINKS } from "../lib/constants";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    playWhoosh();
 
     submitBtn.disabled = true;
     btnText.textContent = "Sending...";
@@ -194,16 +197,19 @@ import { SITE, SOCIAL_LINKS } from "../lib/constants";
       const result = await res.json();
 
       if (result.success) {
+        playShimmer();
         status.textContent = "Message sent! I'll get back to you soon.";
         status.className =
           "rounded-xl px-4 py-3 text-sm font-medium bg-green-500/10 text-green-500 border border-green-500/20";
         form.reset();
       } else {
+        playImpact();
         status.textContent = result.message || "Something went wrong. Please try again.";
         status.className =
           "rounded-xl px-4 py-3 text-sm font-medium bg-red-500/10 text-red-500 border border-red-500/20";
       }
     } catch {
+      playImpact();
       status.textContent = "Network error. Please try again.";
       status.className =
         "rounded-xl px-4 py-3 text-sm font-medium bg-red-500/10 text-red-500 border border-red-500/20";
