@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sakthi-ganesh.vercel.app/sitemap-index.xml
+Sitemap: https://sakthiganeshd.in/sitemap-index.xml

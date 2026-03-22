@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sakthi-ganesh.vercel.app',
+  site: 'https://sakthiganeshd.in',
   output: 'static',
   integrations: [react(), mdx(), sitemap()],
   image: {
