@@ -19,7 +19,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/sd1-aptean", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sakthi-ganesh-d-053b6419a/", icon: "linkedin" },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sakthi_ganesh_d",
