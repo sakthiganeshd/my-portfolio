@@ -1,0 +1,8 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="none" stroke="#27272a" stroke-width="2"/>
+  <text x="100" y="260" font-family="system-ui, sans-serif" font-size="72" font-weight="bold" fill="#fafaf9">Sakthi Ganesh<tspan fill="#c4ff00">.</tspan></text>
+  <text x="100" y="340" font-family="monospace" font-size="28" fill="#a1a1aa">Product Builder · ERP Developer · Low-Code + AI</text>
+  <line x1="100" y1="380" x2="300" y2="380" stroke="#c4ff00" stroke-width="3" stroke-linecap="round"/>
+  <text x="100" y="430" font-family="monospace" font-size="20" fill="#71717a">sakthi-ganesh.vercel.app</text>
+</svg>

@@ -398,11 +398,14 @@
 
 .bento-card {
   position: relative;
+  display: block;
   border-radius: 1.25rem;
   overflow: hidden;
   cursor: pointer;
   isolation: isolate;
   min-height: 280px;
+  text-decoration: none;
+  color: inherit;
   opacity: 0;
   transform: translateY(32px);
   animation: bento-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;

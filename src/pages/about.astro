@@ -484,7 +484,7 @@ const exploring = [
   </section>
 
   <script>
-    import { playPop } from "../lib/sound-engine";
+    import { playPop, playShimmer } from "../lib/sound-engine";
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -500,5 +500,19 @@ const exploring = [
     );
 
     document.querySelectorAll(".scroll-card").forEach((el) => observer.observe(el));
+
+    // Skill bars: play shimmer when they scroll into view
+    const skillObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playShimmer();
+            skillObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    document.querySelectorAll(".skill-bar").forEach((el) => skillObs.observe(el));
   </script>
 </BaseLayout>

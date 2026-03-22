@@ -20,15 +20,17 @@ const projects = (await getCollection("projects"))
       {
         projects.length > 0 ? (
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <Card
-                title={project.data.title}
-                description={project.data.description}
-                href={`/projects/${project.id}`}
-                tags={project.data.tags}
-                date={project.data.date}
-                image={project.data.image}
-              />
+            {projects.map((project, i) => (
+              <div class="scroll-card" style={`--delay: ${i * 0.08}s`}>
+                <Card
+                  title={project.data.title}
+                  description={project.data.description}
+                  href={`/projects/${project.id}`}
+                  tags={project.data.tags}
+                  date={project.data.date}
+                  image={project.data.image}
+                />
+              </div>
             ))}
           </div>
         ) : (
@@ -39,4 +41,14 @@ const projects = (await getCollection("projects"))
       }
     </div>
   </section>
+
+  <script>
+    import { playPop } from "../../lib/sound-engine";
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); playPop(); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.scroll-card').forEach(el => obs.observe(el));
+  </script>
 </BaseLayout>

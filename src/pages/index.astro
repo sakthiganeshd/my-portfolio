@@ -449,7 +449,8 @@ const marqueeItems = [
       <div class="bento-grid">
         {
           SERVICES.map((service, i) => (
-            <div
+            <a
+              href="/contact"
               class={`bento-card group ${i === 0 ? 'bento-card--wide' : ''}`}
               style={`--card-index: ${i}`}
             >
@@ -505,7 +506,7 @@ const marqueeItems = [
                   </svg>
                 </div>
               </div>
-            </div>
+            </a>
           ))
         }
       </div>
@@ -626,7 +627,7 @@ const marqueeItems = [
       justify-content: center;
       overflow: hidden;
       background:
-        radial-gradient(circle at 85% 14%, rgb(249 115 22 / 0.12), transparent 28%),
+        radial-gradient(circle at 85% 14%, rgb(77 124 15 / 0.12), transparent 28%),
         radial-gradient(circle at 15% 88%, rgb(14 116 144 / 0.08), transparent 32%),
         #f5efe3;
       transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1);
@@ -686,7 +687,7 @@ const marqueeItems = [
     }
 
     .gate-slash {
-      color: #c2410c;
+      color: #4d7c0f;
     }
 
     .gate-btn {
@@ -705,15 +706,15 @@ const marqueeItems = [
 
     .gate-btn:hover {
       transform: scale(1.08);
-      border-color: #c2410c;
-      background: rgb(194 65 12 / 0.08);
+      border-color: #4d7c0f;
+      background: rgb(77 124 15 / 0.08);
     }
 
     .gate-btn-ring {
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      border: 1.5px solid rgb(194 65 12 / 0.3);
+      border: 1.5px solid rgb(77 124 15 / 0.3);
       animation: gate-ring-pulse 2s ease-in-out infinite;
     }
 
@@ -814,8 +815,8 @@ const marqueeItems = [
 
     .flash-line em {
       font-style: normal;
-      color: #c2410c;
-      text-shadow: 0 0 14px rgb(194 65 12 / 0.2);
+      color: #4d7c0f;
+      text-shadow: 0 0 14px rgb(77 124 15 / 0.2);
     }
 
     .flash-line.slam-in {
@@ -890,8 +891,8 @@ const marqueeItems = [
       height: 3px;
       margin: 0 auto 1.35rem;
       border-radius: 999px;
-      background: linear-gradient(90deg, #0f172a, #c2410c);
-      box-shadow: 0 0 12px rgb(194 65 12 / 0.3);
+      background: linear-gradient(90deg, #0f172a, #4d7c0f);
+      box-shadow: 0 0 12px rgb(77 124 15 / 0.3);
     }
 
     .intro-reveal.is-visible .rev-divider {
@@ -932,7 +933,7 @@ const marqueeItems = [
     }
 
     .name-bottom {
-      background: linear-gradient(110deg, #f97316 0%, #fb923c 50%, #fde68a 100%);
+      background: linear-gradient(110deg, #4d7c0f 0%, #65a30d 50%, #a3e635 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -966,7 +967,7 @@ const marqueeItems = [
       font-size: 0.63rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #c2410c;
+      color: #4d7c0f;
       opacity: 0;
     }
 
@@ -1001,8 +1002,8 @@ const marqueeItems = [
     .intro-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #0f172a, #c2410c, #fb923c);
-      box-shadow: 0 0 10px rgb(194 65 12 / 0.45);
+      background: linear-gradient(90deg, #0f172a, #4d7c0f, #65a30d);
+      box-shadow: 0 0 10px rgb(77 124 15 / 0.45);
     }
 
     .intro-skip {
@@ -1028,8 +1029,8 @@ const marqueeItems = [
 
     .intro-skip:hover {
       color: rgb(15 23 42 / 0.92);
-      border-color: rgb(194 65 12 / 0.45);
-      background: rgb(249 115 22 / 0.14);
+      border-color: rgb(77 124 15 / 0.45);
+      background: rgb(77 124 15 / 0.14);
     }
 
     @keyframes skip-in {

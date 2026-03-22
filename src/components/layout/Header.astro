@@ -97,6 +97,8 @@ const currentPath = Astro.url.pathname;
 <div class="h-20"></div>
 
 <script>
+  import { playSwipe } from '../../lib/sound-engine';
+
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
   const overlay = document.getElementById("mobile-overlay");
@@ -124,6 +126,9 @@ const currentPath = Astro.url.pathname;
 
   // Close on Escape key
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu?.classList.contains("hidden")) toggleMenu();
+    if (e.key === "Escape" && !menu?.classList.contains("hidden")) {
+      playSwipe();
+      toggleMenu();
+    }
   });
 </script>

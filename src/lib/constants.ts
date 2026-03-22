@@ -4,7 +4,7 @@ export const SITE = {
   description:
     "Product-focused developer building business solutions that improve operations, efficiency, and decision-making.",
   url: "https://sakthi-ganesh.vercel.app",
-  ogImage: "/og-image.png",
+  ogImage: "/og-image.svg",
   email: "sakthiganeshdavamani28@gmail.com",
 };
 
@@ -19,7 +19,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/sd1_aptean", icon: "github" },
+  { label: "GitHub", href: "https://github.com/sd1-aptean", icon: "github" },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sakthi_ganesh_d",
